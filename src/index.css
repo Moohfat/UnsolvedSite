@@ -1,0 +1,23 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+h1, h2, h3, h4, h5, h6 {
+  @apply text-[#E0F7FF];
+}
+
+.email-label,
+.phone-label {
+  @apply text-gray-400;
+}
+
+.email-value,
+.phone-value {
+  @apply text-gray-300;
+}
+
+@layer base {
+  body {
+    @apply text-gray-300; /* makes all text gray by default */
+  }
+}
