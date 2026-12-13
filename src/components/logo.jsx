@@ -1,6 +1,6 @@
 import React from "react";
 import logo from "../assets/logo.png";
-import "./Logo.css";
+import "./logo.css";
 
 export default function Logo() {
   return (

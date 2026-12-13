@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import Logo from "./components/Logo";
+import Logo from "./components/logo";
 import BackgroundCanvas from "./components/BackgroundCanvas";
 import logo from './assets/logo.png';
 import sanjayImg from "./assets/sanjaysolanki.png";
