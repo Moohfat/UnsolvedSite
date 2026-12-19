@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Unsolved — Software & Design Studio</title>
+<title>The World of Unsolved</title>
 <style>
 *{box-sizing:border-box}
 :root{--red:#d92428;--ink:#201f1c;--line:#d9d6ce;--paper:#f8f7f2}
@@ -108,6 +108,69 @@ html{scroll-behavior:smooth}
 .copy h1{animation-delay:.1s}.copy p{animation-delay:.2s}.copy .actions{animation-delay:.3s}
 @keyframes enter{from{opacity:0;transform:translateY(22px)}}
 }
+:root{--paper:#f7f5ed;--ink:#252724;--red:#dc3026;--line:#dcdcd2}
+body{background:var(--paper)}
+header{padding-inline:5%;height:82px}
+.brand{font-size:28px}
+#town{display:grid;grid-template-columns:40% 60%;position:relative}
+#viewport{position:sticky;grid-area:1/2;top:0;height:100svh;margin-top:-82px;align-self:start;overflow:hidden;isolation:isolate}
+#viewport:before{content:'';position:absolute;inset:6% 0;background:radial-gradient(ellipse closest-side,#dce8df,transparent);z-index:-1}
+#map{width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#stops{grid-area:1/1}
+.stop{padding:0 0 0 5vw;display:flex;flex-direction:column;justify-content:center;min-height:100svh;align-items:flex-start}
+.stop:first-child{min-height:calc(100svh - 82px);padding-bottom:50px}
+.stop h1,.stop h2{font-size:6.65vw;font-weight:550;line-height:.97;margin:28px 0;letter-spacing:-.076em}
+.stop i{color:var(--red);font-size:1.08em}
+.stop p{max-width:34ch}
+.stop .actions{gap:19px}
+.stop .pill,.red{background:var(--red)}
+.stop .pill:hover,.red:hover{background:var(--ink);color:white}
+.stop .pill{padding:16px 21px;gap:15px}
+#navigator{position:absolute;display:flex;align-items:center;bottom:5%;gap:13px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#navigator button{border:1px solid #b9bcb1;border-radius:50%;width:38px;height:38px;font-size:18px;background:#f8f7f3}
+#navigator button:hover{background:var(--ink);color:white}
+#navigator span{min-width:165px;text-align:center}
+#navigator button:disabled{opacity:.4}
+#tap{position:absolute;left:5vw;bottom:calc(100% - 100svh + 82px + 6svh);color:#676961}
+#levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:20px 0}
+#levels button{font-size:14px;border:1px solid #cccac0;border-radius:10px;padding:12px;background:#fffaf5}
+#levels button.active{color:white;background:var(--red);border-color:var(--red)}
+#inside p{min-height:5em}
+#inside h2{font-size:5vw}
+#inside .actions{margin-top:12px}
+.dark{background:#23392f}
+.hotel{background:#162a23}
+.rooms button{background:#385246}
+.rooms .lit,.rooms button:hover{background:#ffd8aa}
+#pms select{padding:8px 16px;background:white;border:1px solid #ccc;border-radius:16px}
+#pms h1{font-size:7vw}
+#pms i,footer i{color:var(--red)}
+#fallbackCity{position:absolute;inset:20%;text-align:center;display:grid;gap:10px}
+#fallbackCity button{background:white;border-radius:18px}
+@media(max-width:800px){
+header{height:68px}.brand{font-size:23px}
+#town{display:block}
+#viewport{height:46svh;min-height:242px;max-height:490px;background:var(--paper);margin:0;z-index:2}
+#map{height:calc(100% - 34px)}
+#navigator{bottom:3px}
+#navigator button{width:31px;height:31px}
+#navigator span{min-width:128px}
+#tap{display:none}
+.stop,.stop:first-child{padding:26px 6vw 56px;min-height:65svh;justify-content:flex-start;scroll-margin-top:clamp(242px,46svh,490px)}
+.stop:first-child{min-height:calc(54svh - 68px)}
+.stop h1,.stop h2,#inside h2{font-size:13.5vw;margin:16px 0}
+.stop p{font-size:16px}
+.stop .actions{gap:15px;margin-top:19px}
+.stop .pill,.stop .link{font-size:14px}
+#levels{margin:5px 0 12px}
+#levels button{padding:8px}
+#inside p{min-height:4.6em}
+#pms h1{font-size:13vw}
+}
+#navigator{background:#f7f5edee;padding:4px;border-radius:45px}
+#navigator span{color:#232622}
+@media(max-width:800px){#navigator{bottom:0}}
+#pause{position:absolute;top:13%;right:6%;border-radius:25px;background:#252724;color:white;padding:10px 15px;font-size:13px;z-index:3}@media(max-width:800px){#pause{top:6px;right:3%}}
 </style></head>
 <body>
 <header>
@@ -116,22 +179,19 @@ html{scroll-behavior:smooth}
 <a class="pill" href="#contact">Let’s talk <b>↗︎</b></a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
 <main id="home">
-<section class="hero">
-<div class="copy"><div class="tag">Independent software & design studio</div>
-<h1>What’s left<br><i>unsolved?</i></h1>
-<p>We build websites, custom software and hotel management tools for the people running the business.</p>
-<div class="actions"><a class="pill" href="#services">Our services <b>↓</b></a><a class="link" href="/pms">Meet our PMS ↗︎</a></div></div>
-<canvas id="art" aria-label="A single scarlet cord loops into a question mark"></canvas>
-<div class="row strip"><a class="small" href="#services"><span class="circle">↓</span>Follow the thread</a><button class="small" id="replay"><span class="circle">↻</span>Replay</button></div>
-</section>
-<section class="block grid" id="services"><div><div class="tag">01 / Services</div><h2>Where’s the<br><i>friction?</i></h2><p>We’re Unsolved IT Solutions, based in Ahmedabad. Show us where your team gets stuck or customers drop off. That’s where we start designing.</p></div>
-<div><details open><summary>Custom software</summary><p>Replace scattered spreadsheets with one place to track orders, manage staff and see what needs attention.</p></details>
-<details><summary>Websites & apps</summary><p>From a photographer’s portfolio to a booking app, we design each screen around the next action your customer needs to take.</p></details>
-<details><summary>Brand & content</summary><p>Logos, visual identities, social media and campaigns that carry the same voice from a visiting card to a phone screen.</p></details></div></section>
-<svg id="stroke" viewBox="0 0 1400 120" preserveAspectRatio="none"><path pathLength="1" d="M-5 15C350 12 560 155 688 66C790 -16 606 -13 653 62S1020 116 1410 58"/></svg>
-<section class="block grid dark" id="hotel"><div><div class="tag">02 / Unsolved Hotel PMS</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
+<div id="town">
+<div id="viewport"><canvas id="map" aria-label="Interactive miniature city. Select a building or use the arrows to explore."></canvas><div id="fallbackCity" hidden></div><button id="pause" hidden>Ⅱ Pause tour</button><div id="navigator"><button id="back" aria-label="Previous stop">←</button><span class="small">01 / City map</span><button id="forward" aria-label="Next stop">→</button></div></div>
+<div id="stops">
+<section class="stop" id="city"><div class="tag">Unsolved IT Solutions</div><h1>A world of<br><i>possibility.</i></h1><p>Explore our city of websites, custom software and hotel technology. Tap a building or follow the little red car.</p><div class="actions"><button class="pill" id="drive">Play city tour →</button><a class="link" href="#building">Visit the hotel ↗︎</a></div><span id="tap" class="small">↓ Scroll to drive</span></section>
+<section class="stop" id="services"><div class="tag">Creative studio</div><h2>Make it<br><i>yours.</i></h2><p>From a café’s first logo to a photographer’s online gallery, we design identities, content and websites that feel like the businesses behind them.</p><div class="actions"><a class="pill" href="#lab">Visit the lab ↓</a><a class="link" href="#work">Our projects ↗︎</a></div></section>
+<section class="stop" id="lab"><div class="tag">Software lab</div><h2>Less busy<br><i>work.</i></h2><p>We build apps that connect your orders, stock and team. Tell us which task keeps stealing your time.</p><div class="actions"><a class="pill" href="#gallery">See the gallery ↓</a><a class="link" href="#contact">Talk to us ↗︎</a></div></section>
+<section class="stop" id="gallery"><div class="tag">Project gallery</div><h2>Made in<br><i>Ahmedabad.</i></h2><p>Visit our showroom for a closer look at the work we’ve done for Sanjay Solanki Photography and Café Buntea.</p><div class="actions"><a class="pill" href="#work">View projects ↓</a><a class="link" href="#building">Next · Hotel ↗︎</a></div></section>
+<section class="stop" id="building"><div class="tag">Unsolved Hotel PMS</div><h2>Check<br><i>in.</i></h2><p>See how one guest’s stay connects reception, housekeeping and accounts. Plans start at ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" href="#inside">Open the hotel ↓</a><a class="link" href="/pms">Try the PMS ↗︎</a></div></section>
+<section class="stop" id="inside"><div class="tag">Hotel tour · Select a floor</div><h2>Behind <i>the stay.</i></h2><div id="levels"></div><p id="floorInfo" aria-live="polite"></p><div class="actions"><a class="pill" href="/pms">Try a guest stay ↗︎</a><a class="link" href="#city">City map ↑</a></div></section>
+</div></div>
+<section class="block grid dark" id="hotel"><div><div class="tag">Inside Unsolved Hotel PMS</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
 <div class="hotel"><div class="small">Explore the hotel · Select a window</div><div class="rooms"></div><h3></h3><p aria-live="polite"></p></div></section>
-<section class="block work" id="work"><div class="tag">03 / Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
+<section class="block work" id="work"><div class="tag">Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
 <a href="https://www.sanjaysolankiphotography.in"><img src="/src/assets/sanjaysolanki.png" alt="Photography portfolio" loading="lazy"><h3>Sanjay Solanki Photography ↗︎</h3></a>
 <a href="https://www.instagram.com/cafe_buntea/"><img src="/src/assets/buntea.png" alt="Café Buntea" loading="lazy"><h3>Café Buntea ↗︎</h3></a></div></section>
 </main>
@@ -192,98 +252,267 @@ $('.rooms').append(b)
 b.onclick=()=>{$('.lit')?.classList.remove('lit');b.classList.add('lit');$('.hotel h3').textContent=name;$('.hotel p').textContent=desc}
 })
 $('.rooms button:nth-child(8)').click()
-const art=$('#art'),out=art.getContext('2d'),buffer=document.createElement('canvas'),ctx=buffer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
-curve.setAttribute('d','M 805 540 C 586 640 528 393 392 478 C 299 536 451 584 466 493 C 487 361 139 486 114 286 C 82 39 525 -3 510 202 C 506 299 291 276 278 366')
-const length=curve.getTotalLength(),samples=[]
-for(let j=0;j<length;j+=.72){
-const p=curve.getPointAtLength(j),q=curve.getPointAtLength(j+1)
-samples.push([p.x,p.y,Math.atan2(q.y-p.y,q.x-p.x),Math.min(1,j/1200)])
 }
-let frame,scale,offset,start,last=0
-function paint(t){
-const count=Math.floor(samples.length*t)
-if(count<last){buffer.width=art.width;last=0}
-if(!count)return
-const colors=['#630509','#a00912','#dd101b','#ff3541','#ff6264','#ff2630','#f00e19','#cb0712','#8a030c','#520208']
-const grad=ctx.createLinearGradient(0,-1,0,1)
-colors.forEach((c,i)=>grad.addColorStop(i/9,c))
-for(let j=last;j<count;j++){
-const [x,y,a,f]=samples[j],r=5+23*f,cs=Math.cos(a),sn=Math.sin(a)
-ctx.setTransform(cs*scale,sn*scale,-sn*r*scale,cs*r*scale,x*scale,y*scale+offset)
-ctx.fillStyle=grad;ctx.fillRect(-1.2,-1,2.4,2)
-for(let m=0;m<9;m++){
-const v=Math.sin(j*.39+m*2.3)
-ctx.fillStyle='rgba(65,0,0,'+(.085+.07*v)+')'
-ctx.fillRect(-.8,(m-4)*.214+.06*Math.sin(j*.39+m),1.6,.05)
+</script><script type="module">
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+const $=s=>document.querySelector(s)
+if(!$('#home').hidden){
+const stops=[...document.querySelectorAll('.stop')],names=['City map','Studio','Software lab','Gallery','Hotel','Inside the hotel']
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const floors=[['Reception','Check guests in, collect an advance and assign a room without leaving the front desk.'],['Guest rooms','Review stay dates, add room service and see the guest’s outstanding balance.'],['Housekeeping','Assign cleaning after checkout and see when a room is ready for the next arrival.'],['Head office','Compare occupancy, revenue and outstanding payments across your hotels.']]
+let focus=0,selected=0,goal=0,steps=[],render=()=>{}
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t
+function choose(i){
+ selected=i;$('#floorInfo').textContent=floors[i][1]
+ document.querySelectorAll('#levels button').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)})
+ render()
 }
+floors.forEach(([name],i)=>{
+ const b=document.createElement('button');b.textContent='0'+(i+1)+' · '+name;b.onclick=()=>choose(i);$('#levels').append(b)
+})
+choose(0)
+function go(i){scrollTo({top:steps[i],behavior:reduce?'instant':'smooth'})}
+$('#back').onclick=()=>go(Math.max(0,focus-1));$('#forward').onclick=()=>go((focus+1)%6)
+function update(){
+ goal=0
+ for(let i=1;i<6;i++)goal+=clamp(((scrollY-steps[i-1])/(steps[i]-steps[i-1])-.12)/.82)
+ focus=Math.round(goal)
+ $('#navigator span').textContent='0'+(focus+1)+' / '+names[focus]
+ $('#back').disabled=!focus
+ render()
 }
-last=count
-out.setTransform(1,0,0,1,0,0)
-out.clearRect(0,0,art.width,art.height)
-out.drawImage(buffer,0,0)
-out.setTransform(scale,0,0,scale,0,offset)
-function ball(x,y,r){
-if(!r)return
-let g=out.createRadialGradient(x-r*.36,y-r*.5,0,x,y,r)
-;['#ff8b86','#ff3a40','#f00d19','#c00611','#7c050b'].forEach((c,i)=>g.addColorStop(i/4,c))
-out.fillStyle=g;out.beginPath();out.arc(x,y,r,0,7);out.fill()
+function measure(){
+ const top=innerWidth<=800?$('#viewport').clientHeight:0
+ steps=stops.map((s,i)=>i?s.getBoundingClientRect().top+scrollY-top:0);update()
 }
-let [x,y,a,f]=samples[count-1]
-ball(x,y,5+23*f)
-const b=Math.max(0,(t-.86)/.14)
-out.shadowColor='#44000055';out.shadowBlur=18*scale;out.shadowOffsetY=14*scale
-ball(268,492,36*b)
-out.shadowColor='transparent'
+addEventListener('scroll',update,{passive:true});addEventListener('resize',measure);measure()
+let playing=0
+function pause(){
+ cancelAnimationFrame(playing);playing=0;$('#pause').hidden=true
 }
-function size(){
-const d=Math.min(devicePixelRatio,2)
-art.width=art.clientWidth*d;art.height=art.clientHeight*d
-scale=Math.min(art.width/666,art.height/655)
-offset=(art.height-650*scale)/2
-buffer.width=art.width;buffer.height=art.height;last=0;paint(1)
+for(const ev of ['touchstart','pointerdown','wheel','keydown'])addEventListener(ev,pause,{passive:true})
+$('#pause').onclick=pause
+$('#drive').onclick=()=>{
+ pause()
+ if(reduce){go(1);return}
+ $('#pause').hidden=false
+ const start=performance.now(),origin=scrollY
+ function tick(now){
+  const time=(now-start)/4050,i=Math.min(4,Math.floor(time))
+  const frac=clamp((time-i)/.69)
+  scrollTo({top:mix(i?steps[i]:origin,steps[i+1],frac),behavior:'instant'})
+  if(time<4.7)playing=requestAnimationFrame(tick)
+  else pause()
+ }
+ playing=requestAnimationFrame(tick)
 }
-function replay(){
-cancelAnimationFrame(frame)
-start=performance.now()
-function tick(now){
-const t=Math.min(1,Math.max(0,(now-start)/1750))
-paint(t*t*(3-2*t))
-if(t<1)frame=requestAnimationFrame(tick)
+try{
+const canvas=$('#map'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-10,10,10,-10,.1,160)
+scene.add(new T.HemisphereLight(0xfffaff,0xffe1da,1.67))
+const sun=new T.DirectionalLight(0xfff6da,1.86)
+sun.position.set(-9,18,8);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536)
+Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:45})
+sun.shadow.normalBias=.018;sun.shadow.bias=-.00022;scene.add(sun)
+const world=new T.Group();scene.add(world)
+const red=0xe52020,ivory=0xfffaeb,cream=0xe8ddcb,glass=0x47636b,dark=0x24393f,wood=0xba7644,gold=0xffb434,leaf=0x79ad75,coal=0x414d51
+const flat=new T.BoxGeometry(),soft=new RoundedBoxGeometry(1,1,1,2,.12),ball=new T.IcosahedronGeometry(1,1),tube=new T.CylinderGeometry(1,1,1,20),cone=new T.ConeGeometry(1,1,12)
+const batches=new Map(),temp=new T.Object3D(),mat=new T.MeshStandardMaterial({roughness:.85})
+function part(group,shape,color,x,y,z,w,h,d,rz=0,ry=0,rx=0){
+ if(!batches.has(group))batches.set(group,new Map())
+ const b=batches.get(group);if(!b.has(shape))b.set(shape,[])
+ temp.position.set(x,y,z);temp.scale.set(w,h,d);temp.rotation.set(rx,ry,rz);temp.updateMatrix()
+ b.get(shape).push([temp.matrix.clone(),color])
 }
-frame=requestAnimationFrame(tick)
+let active=world
+const box=(...a)=>part(active,flat,...a),round=(...a)=>part(active,soft,...a),orb=(c,x,y,z,r,h=r)=>part(world,ball,c,x,y,z,r,h,r),cyl=(c,x,y,z,r,h)=>part(world,tube,c,x,y,z,r,h,r)
+function sign(g,word,x,y,z,w,h,bg='#d52222',fg='white',rot=0){
+ const c=document.createElement('canvas');c.width=768;c.height=Math.round(768*h/w)
+ const p=c.getContext('2d');p.fillStyle=bg;p.fillRect(0,0,768,c.height);p.fillStyle=fg;p.font='bold '+Math.floor(c.height*.75)+'px Arial';p.textAlign='center';p.textBaseline='middle';p.fillText(word,384,c.height*.53,710)
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+ const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));mesh.position.set(x,y,z);mesh.rotation.y=rot;g.add(mesh)
 }
-size()
-if(!reduce)replay()
-$('#replay').onclick=replay
-let width=innerWidth
-addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;size()}})
-const trail=document.createElementNS(curve.namespaceURI,'svg')
-trail.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;z-index:2'
-trail.innerHTML='<path pathLength="1" fill="none" stroke="#ed3036" stroke-width="3" stroke-linecap="round"/><circle r="6" fill="#ed3036"/>'
-document.body.append(trail)
-const wire=trail.firstChild,tip=trail.lastChild
-function layoutWire(){
- const w=document.documentElement.clientWidth,x=w*.03,
- y=id=>$(id).getBoundingClientRect().top+scrollY
- const top=y('#services'),a=y('#hotel'),b=y('#work'),c=y('#contact')
- trail.setAttribute('width',w);trail.setAttribute('height',c+65)
- wire.setAttribute('d',`M ${w} ${top-100} Q ${w-x} ${top-90} ${w-x} ${top} V ${a-90} Q ${w-x} ${a} ${w*.83} ${a} H ${w*.16} Q ${x} ${a} ${x} ${a+80} V ${b-60} Q ${x} ${b} ${w*.15} ${b} H ${w*.86} Q ${w-x} ${b} ${w-x} ${b+75} V ${c-45} Q ${w-x} ${c} ${w*.88} ${c} H ${w*.49} q -22 0 -22 22 v 20`)
- scrollThread()
+round(cream,0,-.54,0,17.5,.9,14.8)
+round(ivory,0,-.22,0,17.6,.42,14.9)
+round(0x879193,0,0,0,16.8,.1,13.9)
+for(const x of [-5,0,5])for(const z of [-3,3]){
+ round(cream,x,.09,z,3.96,.18,4.84)
+ round(ivory,x,.17,z,3.81,.08,4.72)
 }
-new ResizeObserver(layoutWire).observe(document.body)
-function scrollThread(){
-const progress=reduce?1:Math.max(0,Math.min(1,(scrollY-innerHeight*.24)/Math.max(1,document.body.offsetHeight-innerHeight*1.24)))
-wire.style.strokeDasharray='1'
-wire.style.strokeDashoffset=1-progress
-const pt=wire.getPointAtLength(wire.getTotalLength()*progress)
-tip.setAttribute('cx',pt.x);tip.setAttribute('cy',pt.y)
-trail.style.visibility=progress?'visible':'hidden'
-
-const line=$('#stroke path')
-line.style.strokeDasharray='1'
-line.style.strokeDashoffset=reduce?0:Math.min(1,Math.max(0,($('#stroke').getBoundingClientRect().top/innerHeight-.28)*1.6))
+for(const z of [-6.2,0,6.2])for(let i=-15;i<=15;i++)if(i%5)box(ivory,i*.5,.056,z,.26,.009,.047)
+for(const x of [-7.5,-2.5,2.5,7.5])for(let i=-11;i<=11;i++)if(Math.abs(i)>1)box(ivory,x,.056,i*.5,.045,.009,.25)
+for(const x of [-5,0,5])for(let j=-3;j<=3;j++)box(ivory,x+j*.125,.059,0,.072,.012,.81)
+function tree(x,z,s,n){
+ cyl(wood,x,.25+.39*s,z,.066*s,.85*s)
+ orb([leaf,0x488462,0x94b875,0x639d74][n%4],x,.25+1.01*s,z,.41*s,.58*s)
+ orb(0x5e9667,x-.19*s,.25+.9*s,z+.09*s,.23*s,.31*s)
 }
-layoutWire();addEventListener('scroll',scrollThread,{passive:true})
+for(let i=0;i<6;i++){
+ const x=(i%3-1)*5,z=i<3?-3:3
+ tree(x-1.55,z+1.78,.83,i);tree(x+1.55,z-1.81,.96,i+1)
+ for(let k=0;k<3;k++)orb(leaf,x-1.53,.36,z-1.7+.4*k,.25)
+ cyl(coal,x+1.56,.84,z+1.91,.032,1.3);orb(0xffd79d,x+1.56,1.55,z+1.91,.125)
+}
+for(let i=-6;i<=6;i++)tree(i*1.24,-7.15,.65+(i%3)*.09,i+6)
+function windows(x,z,y,w,d,rows,cols){
+ for(let i=0;i<rows;i++){
+  const v=y+i*.82
+  box(glass,x,v,z,w,.58,d)
+  for(let j=0;j<=cols;j++)for(const side of [-1,1])box(ivory,x-w/2+j*w/cols,v,z+side*d/2,.09,.66,.06)
+  for(let j=0;j<4;j++)for(const side of [-1,1])box(ivory,x+side*w/2,v,z-d*.5+j*d/3,.06,.64,.075)
+  round(ivory,x,v+.39,z,w+.18,.22,d+.19)
+ }
+}
+// Headquarters and rooftop mast
+windows(0,-3,.69,2.85,2.62,6,5)
+round(ivory,0,5.32,-3,2.98,.56,2.8)
+sign(world,'unsolved',0,5.32,-1.585,2.85,.54)
+sign(world,'U',1.5,5.32,-3,.68,.54,'#d52222','white',Math.PI/2)
+round(cream,-.45,5.76,-3,1.28,.35,1.3);cyl(coal,-.5,6.46,-3,.045,1.19);orb(red,-.5,7.06,-3,.105)
+round(red,0,1.15,-1.47,1.8,.11,.77)
+for(let j=0;j<3;j++)round(cream,0,.2+j*.09,-1.08-j*.13,1.7,.11,.42)
+// Design studio with striped awning and giant pencils
+windows(-5,-3,.7,2.94,2.7,2,4)
+round(cream,-5,2.23,-3,3.18,.64,2.95)
+sign(world,'STUDIO',-5,2.26,-1.51,2.42,.5,'#fff5de','#b82423')
+for(let i=0;i<11;i++)box(i%2?ivory:red,-6.4+i*.28,1.66,-1.35,.28,.12,.81,0,0,.29)
+for(let i=0;i<3;i++){
+ let x=-5.53+i*.52,h=1+i*.31
+ cyl([red,gold,0x419482][i],x,2.5+h/2,-3,.21,h)
+ part(world,cone,cream,x,2.5+h+.21,-3,.22,.46,.22);part(world,cone,coal,x,2.5+h+.43,-3,.07,.15,.07)
+}
+// Software lab
+windows(5,-3,.69,2.96,2.56,3,5)
+round(cream,5,2.98,-3,3.14,.54,2.74)
+sign(world,'LAB',5,3,-1.615,1.38,.49,'#254b51')
+cyl(coal,5,3.31,-3,1.09,.15);orb(0x86bac2,5,3.39,-3,1.03,.95)
+for(let i=0;i<3;i++)cyl(ivory,5,3.45+i*.24,-3,1.04-i*i*.038,.055)
+const gallery=new T.Group(),tower=new T.Group();scene.add(gallery,tower);active=gallery
+// Gallery
+windows(-5,3,.69,2.83,2.42,2,5)
+round(ivory,-5,2.25,3,3.2,.72,2.9)
+sign(gallery,'GALLERY',-5,2.24,4.46,2.58,.55,'#282f30')
+round(red,-5,3.08,3,1.9,1.12,.74);round(red,-5.3,3.67,3,.71,.26,.69)
+for(let i=0;i<3;i++)part(gallery,tube,[ivory,coal,glass][i],-5,3.1,3.38+i*.09,.48-i*.1,.12,.48-i*.1,0,0,Math.PI/2)
+active=world
+// Park
+round(0xb4cc90,0,.24,3,3.69,.08,4.48)
+cyl(ivory,0,.37,3,1.11,.22);cyl(0x7cc7d4,0,.49,3,.98,.045)
+cyl(cream,0,.79,3,.14,.67);cyl(ivory,0,1.06,3,.51,.13);orb(0x6fb5c6,0,1.26,3,.19,.26)
+for(let j=0;j<3;j++){tree(-1.39,1.17+j*.94,.7+j*.1,j);tree(1.4,1.3+j*.93,.72,j+2)}
+for(let x of [-.75,.75]){box(wood,x,.49,4.57,1.13,.12,.37);box(wood,x,.69,4.73,1.13,.4,.1)}
+active=tower
+// Cutaway hotel
+const facade=new T.Group(),car=new T.Group();scene.add(facade,car)
+const front=(...a)=>part(facade,flat,...a)
+box(cream,5,2.59,1.58,3.37,4.8,.12)
+for(let k=0;k<=4;k++)round(ivory,5,.25+k*1.16,3,3.56,.115,3.04)
+for(let x of [3.36,6.64])box(ivory,x,2.55,3,.14,4.71,2.82)
+for(let i=0;i<4;i++){
+ const y=.31+i*1.16
+ box([0xdba767,0x90c7bd,0x8eafbb,0xd49181][i],5,y+.51,1.68,3.23,1.03,.06)
+ front(glass,5,y+.51,4.45,3.27,1.04,.085)
+ for(let j=0;j<5;j++){
+  front(cream,3.44+j*.78,y+.51,4.5,.095,1.06,.12)
+  if(j<4)front((i+j)%3?0xffdd99:0x65868b,3.83+j*.78,y+.53,4.51,.59,.68,.05)
+ }
+ front(ivory,5,y+.94,4.53,3.29,.23,.15)
+ if(i===1){
+  for(const x of [4.2,5.8]){
+   round(wood,x,y+.14,3,.99,.23,1.83);round(ivory,x,y+.295,3,.97,.16,1.8)
+   round(red,x,y+.39,3.32,.99,.1,1);round(cream,x,y+.43,2.42,.73,.17,.36)
+  }
+ }else if(i===2){
+  for(let j=0;j<3;j++){box(wood,4.18,y+.16+j*.33,2.5,1.32,.06,.77);round(ivory,4.14,y+.29+j*.33,2.54,1,.21,.52)}
+  for(let j=0;j<2;j++){round(ivory,5.3+.76*j,y+.43,3,.7,.85,.66);part(tower,tube,glass,5.3+.76*j,y+.41,3.35,.245,.06,.245,0,0,Math.PI/2)}
+ }else{
+  round(i?wood:0xd45935,5,y+.26,3.18,2.33,.5,.78);box(cream,5,y+.51,3.18,2.45,.07,.82)
+  round(coal,5,y+.76,3.22,.62,.4,.1);box(0x91d5d9,5,y+.76,3.278,.53,.31,.015)
+  if(i)for(let j=0;j<4;j++)box(red,4+j*.2,y+.11+j*.065,1.79,.12,.22+j*.13,.08)
+  part(tower,tube,wood,5.87,y+.63,3.13,.14,.16,.14);part(tower,ball,leaf,5.87,y+.81,3.13,.17,.17,.17)
+ }
+}
+front(red,5,1.23,4.77,2.28,.13,.65)
+front(0x243c40,5,.7,4.56,1.18,.87,.08)
+round(red,5,5.21,3,3.53,.6,3.07)
+sign(tower,'H O T E L',5,5.21,4.55,2.52,.56)
+round(cream,5,5.62,3,2.21,.29,1.83)
+active=world
+const pointer=new T.Mesh(new T.BoxGeometry(3.58,.083,.13),new T.MeshBasicMaterial({color:0xff2424}));scene.add(pointer)
+// Red touring car
+part(car,soft,red,0,.27,0,.63,.33,1.08)
+part(car,soft,glass,0,.5,-.08,.56,.29,.62)
+part(car,soft,red,0,.65,-.08,.54,.075,.56)
+for(let s of [-1,1]){
+ for(let j of [-1,1])part(car,tube,coal,s*.31,.2,j*.32,.137,.095,.137,0,0,Math.PI/2)
+ part(car,flat,ivory,s*.19,.31,.542,.135,.082,.02)
+}
+for(const [group,batch] of batches)for(const [geo,items] of batch){
+ const m=new T.InstancedMesh(geo,mat,items.length)
+ items.forEach(([matrix,color],i)=>{m.setMatrixAt(i,matrix);m.setColorAt(i,new T.Color(color))})
+ m.receiveShadow=true;m.castShadow=group===world||group===tower||group===gallery;group.add(m)
+}
+const paths=[[[-1.18,0],[-5,0]],[[-5,0],[5,0]],[[5,0],[7.15,0],[7.5,.38],[7.5,5.86],[7.12,6.19],[-5,6.19]],[[-5,6.19],[5,6.19]],[[5,6.19],[5,6.19]]].map(points=>new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,.056,z))))
+const points=[[0,1.25,0,22.5,.58,.73],[-5,1.45,-2.38,7.7,.39,.56],[5,1.64,-2.54,7.9,-.39,.55],[-5,1.61,3.45,8.1,.45,.48],[5,2.48,3.24,9.4,.48,.4],[5,2.85,3,7.25,0,.14]]
+let shadowState=-1
+const hits=[[0,-3,5.6],[-5,-3,3],[5,-3,3.3],[-5,3,3.5],[5,3,5.5]].map(([x,z,h],i)=>{
+ const obj=new T.Mesh(new T.BoxGeometry(3.16,h,2.9),mat);obj.position.set(x,h/2,z);obj.updateMatrixWorld();obj.userData.n=i;return obj
+})
+canvas.onclick=e=>{
+ const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+ ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera)
+ const hit=ray.intersectObjects(hits.filter(h=>h.userData.n<3||tower.position.y>-.5))[0]
+ if(!hit)return
+ const n=hit.object.userData.n
+ if(n===0&&focus===0)go(1)
+ else if(n===4&&focus===5)choose(Math.min(3,Math.max(0,Math.floor((hit.point.y-.25)/1.16))))
+ else go(n===4&&focus===4?5:n)
+}
+let pos=goal,raf=0,prev=0,born=performance.now(),aspect=1
+function resize(){
+ renderer.setPixelRatio(Math.min(1.65,devicePixelRatio))
+ renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
+ aspect=canvas.clientWidth/canvas.clientHeight;measure();render()
+}
+function frame(now){
+ raf=0
+ const dt=Math.min(.1,(now-prev)/1000);prev=now
+ pos=reduce?goal:mix(pos,goal,1-Math.exp(-dt*8))
+ if(Math.abs(goal-pos)<.0006)pos=goal
+ const idx=Math.min(4,Math.floor(pos)),t=ease(pos-idx),intro=reduce||goal>.05?0:Math.pow(1-clamp((now-born)/1750),3)
+ let [x,y,z,size,yaw,elev]=points[idx].map((v,j)=>mix(v,points[idx+1][j],t))
+ const place=paths[idx].getPointAt(t),dir=paths[idx].getTangentAt(t)
+ car.position.copy(place);car.rotation.y=idx===4?Math.PI/2:Math.atan2(dir.x,dir.z)
+ const arc=Math.sin(t*Math.PI)
+ if(idx<4){
+  x=mix(x,place.x,arc*.75);z=mix(z,place.z,arc*.75)
+  size+=arc*(idx===2?6:3)
+ }
+ const opening=idx===4?t:0
+ const sink=ease(clamp(pos*2.4))*ease(clamp((3-pos)*1.6))
+ gallery.position.y=-4.25*sink
+ tower.position.y=-6*sink
+ facade.position.y=tower.position.y+opening*7;facade.visible=opening<.82
+ pointer.visible=opening>.82;pointer.position.set(5,.26+selected*1.16,4.56)
+ const span=size+intro*8
+ const width=Math.max(span,aspect*span*(idx===0?mix(.79,.93,t):.98))
+ camera.left=-width/2;camera.right=width/2;camera.top=width/aspect/2;camera.bottom=-camera.top
+ yaw+=intro*.62;elev+=intro*.42
+ camera.position.set(x+40*Math.sin(yaw)*Math.cos(elev),y+40*Math.sin(elev),z+40*Math.cos(yaw)*Math.cos(elev))
+ camera.lookAt(x,y,z);camera.updateProjectionMatrix()
+ const state=sink>.35?1:0;if(state!==shadowState){renderer.shadowMap.needsUpdate=true;shadowState=state}
+ renderer.render(scene,camera)
+ if(pos!==goal||intro>0)render()
+}
+render=()=>{if(!raf)raf=requestAnimationFrame(frame)}
+renderer.shadowMap.needsUpdate=true
+new ResizeObserver(resize).observe(canvas);resize()
+}catch(e){
+ console.warn('City map unavailable',e)
+ $('#map').hidden=true;$('#fallbackCity').hidden=false
+ names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>go(i);$('#fallbackCity').append(b)})
+}
 }
 </script></body></html>
