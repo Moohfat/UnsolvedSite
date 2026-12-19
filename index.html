@@ -184,6 +184,19 @@ h2{font-size:12vw}
 #pms h1{font-size:13vw}
 footer h2{font-size:14vw}
 }
+#deskUI{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%) scale(.81);width:min(94%,560px);padding:clamp(12px,2vw,26px);background:#15161b;color:white;border:5px solid #212227;border-top:5px solid #ed3038;border-radius:9px;box-shadow:0 8px 28px #0008;visibility:hidden;opacity:0;transition:.3s;font-size:clamp(13px,1.3vw,19px)}
+#deskUI.ready{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+#deskUI small{font-size:.8em;color:#ddd}
+#roomGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
+#roomGrid button{border-radius:6px;padding:12px 7px;background:#28292f;border:1px solid #393a40;font-weight:bold;text-align:left}
+#roomGrid button.active{border-color:#ff4b53;background:#422227}
+#roomGrid small{display:block;margin-top:6px;color:#ffb5a9;font-weight:400}
+#action{background:#e22331;border-radius:6px;padding:10px 13px;font-weight:bold}
+@media(max-width:800px){#deskUI{top:44%;max-width:410px}#roomGrid{margin:8px 0}#roomGrid button{padding:8px}#deskUI #action{padding:8px}}
+@media(max-height:620px){#deskUI{padding:7px;font-size:12px}#roomGrid button{padding:5px}}
+#label{background:#0b0b0ed9;padding:4px;border-radius:60px}
+#deskUI{top:50%}
+@media(max-width:800px){#deskUI{top:calc(50% - 10px)}}
 </style></head>
 <body>
 <header>
@@ -196,6 +209,7 @@ footer h2{font-size:14vw}
 <div id="stage">
 <canvas id="gl" aria-label="Drag horizontally to rotate the 3D model"></canvas>
 <div id="fallback" hidden></div>
+<div id="deskUI" aria-live="polite"><div class="row"><strong>Front desk</strong><small>UNSOLVED / PMS</small></div><div id="roomGrid"></div><div class="row"><span id="guest"></span><button id="action"></button></div></div>
 <div id="label"><button id="prev" aria-label="Previous model">←</button><span class="small">01 / The cube</span><button id="next" aria-label="Next model">→</button></div>
 </div>
 <div id="chapters">
@@ -206,9 +220,11 @@ footer h2{font-size:14vw}
 <div class="strip"><a href="#services" class="small"><span class="circle">↓</span>Scroll to transform</a></div></section>
 <section class="chapter" id="services"><div class="tag">01 / Websites & branding</div><h2>First impressions<br><i>that last.</i></h2><p>From the first sketch of your logo to the last step of a booking, we design how people experience your business online.</p><div class="actions"><a class="link" href="#work">See selected work ↓</a></div></section>
 <section class="chapter" id="apps"><div class="tag">02 / Apps & custom software</div><h2>Work from<br><i>anywhere.</i></h2><p>Replace scattered messages and spreadsheets with an app that puts orders, stock and daily tasks in your team’s hands.</p><div class="actions"><a class="link" href="#contact">Discuss your project ↗︎</a></div></section>
-<section class="chapter" id="building"><div class="tag">03 / Unsolved Hotel PMS</div><h2>Every floor.<br><i>One view.</i></h2><p>See which rooms are ready, which guests are arriving and which bills are due. From ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" href="/pms">Try the demo ↗︎</a><a class="link" href="#hotel">Inside the hotel ↓</a></div></section>
-</div></div>
-<section class="block grid dark" id="hotel"><div><div class="tag">04 / Hotel operations</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
+<section class="chapter" id="building"><div class="tag">03 / Unsolved Hotel PMS</div><h2>Every floor.<br><i>One view.</i></h2><p>See which rooms are ready, which guests are arriving and which bills are due. From ₹5,000 per hotel per year.</p><div class="actions"><button class="pill" id="startTour">Play hotel tour →</button><a class="link" href="/pms">Explore PMS ↗︎</a></div></section>
+<section class="chapter" id="doors"><div class="tag">Hotel tour / Arrival</div><h2>Welcome <i>in.</i></h2><p>The doors slide open as you approach. Follow the red carpet to reception.</p><div class="actions"><a class="link" href="#lobby">Enter the lobby ↓</a></div></section>
+<section class="chapter" id="lobby"><div class="tag">Hotel tour / Reception</div><h2>Behind the<br><i>front desk.</i></h2><p>Check room availability, add charges and hand rooms over to housekeeping from one screen.</p><div class="actions"><a class="link" href="#frontdesk">Use the computer ↓</a></div></section>
+<section class="chapter" id="frontdesk"><div class="tag">Interactive demo / Sample data</div><h2>Your turn<br><i>at reception.</i></h2><p>Select a room on the monitor. Check a guest in, add dinner, settle the bill and mark the room clean. All payments are simulated.</p><div class="actions"><a class="pill" href="/pms">View PMS & plans ↗︎</a><a class="link" href="#building">Back outside ↑</a></div></section>
+</div></div><section class="block grid dark" id="hotel"><div><div class="tag">04 / Hotel operations</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
 <div class="hotel"><div class="small">Explore the hotel · Select a window</div><div class="rooms"></div><h3></h3><p aria-live="polite"></p></div></section>
 <section class="block work" id="work"><div class="tag">05 / Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
 <a href="https://www.sanjaysolankiphotography.in"><img src="/src/assets/sanjaysolanki.png" alt="Photography portfolio" loading="lazy"><h3>Sanjay Solanki Photography ↗︎</h3></a>
@@ -284,9 +300,9 @@ const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t
 function update(){
  const y=scrollY
  target=0
- for(let i=1;i<4;i++)target+=clamp(((y-stops[i-1])/(stops[i]-stops[i-1])-.2)/.69)
+ for(let i=1;i<7;i++)target+=clamp(((y-stops[i-1])/(stops[i]-stops[i-1])-(i>3?0:.2))/(i>3?1:.69))
  const n=Math.round(target)
- $('#label span').textContent=['01 / The cube','02 / Laptop','03 / Mobile','04 / Hotel'][n]
+ $('#label span').textContent=['01 / The cube','02 / Laptop','03 / Mobile','04 / Hotel','05 / Entrance','06 / Reception','07 / Front desk'][n]
  draw?.()
 }
 function measure(){
@@ -294,13 +310,39 @@ function measure(){
  stops=chapters.map((el,i)=>i?el.getBoundingClientRect().top+scrollY-top:0)
  update()
 }
-for(const id of ['prev','next'])$('#'+id).onclick=()=>scrollTo({top:stops[(Math.round(target)+(id==='prev'?3:1))%4],behavior:reduce?'instant':'smooth'})
+for(const id of ['prev','next'])$('#'+id).onclick=()=>scrollTo({top:stops[(Math.round(target)+(id==='prev'?6:1))%7],behavior:reduce?'instant':'smooth'})
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',measure)
 measure()
+const stays=[0,1,4,0,1,4],names=['Asha','Dev','Nia','Riya','Jay','Gita']
+let selected=0
+function refresh(){
+ const n=stays[selected]
+ $('#roomGrid').innerHTML=stays.map((v,i)=>'<button class="'+(i===selected?'active':'')+'">10'+(i+1)+'<small>'+['Vacant','Occupied','Occupied','Invoice','Cleaning'][v]+'</small></button>').join('')
+ $('#roomGrid').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{selected=i;refresh()})
+ $('#guest').textContent=['Ready for arrival',names[selected]+' · ₹2,000','Dinner added · ₹2,350','Total due ₹2,350','Housekeeping'][n]
+ $('#action').textContent=['Check in','Add dinner','Bill guest','Pay & exit','Mark clean'][n]
+}
+$('#action').onclick=()=>{stays[selected]=(stays[selected]+1)%5;refresh()}
+refresh()
+let tour
+const stopTour=()=>{cancelAnimationFrame(tour)}
+for(const e of ['wheel','touchstart','pointerdown','keydown'])addEventListener(e,stopTour,{passive:true})
+$('#startTour').onclick=()=>{
+ stopTour()
+ if(reduce){scrollTo({top:stops[6],behavior:'instant'});return}
+ const start=performance.now(),initial=scrollY
+ function travel(now){
+  const t=clamp((now-start)/9400),step=Math.min(2,Math.floor(t*3))
+  scrollTo({top:mix(step?stops[3+step]:initial,stops[4+step],t*3-step),behavior:'instant'})
+  if(t<1)tour=requestAnimationFrame(travel)
+ }
+ tour=requestAnimationFrame(travel)
+}
+
 try{
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.1,60),root=new T.Group()
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.002,60),root=new T.Group()
 scene.add(root)
 const studio=document.createElement('canvas');studio.width=1024;studio.height=512
 const env=studio.getContext('2d')
@@ -385,7 +427,89 @@ for(let y of [-1.55,1.58,2.05])box(hotel,y===1.58?led:metal,0,y,0,3.64,.09,1.99)
 box(hotel,black,0,1.8,.916,3.41,.38,.04)
 face(hotel,2.1,.35,0,1.8,.945,c=>{c.fillStyle='#fff';c.font='bold 99px Arial';c.fillText('H  O  T  E  L',85,103)})
 box(hotel,scarlet,0,-1.55,1.15,1.5,.1,.73)
-box(hotel,gold,0,-1.81,.93,.71,.45,.12)
+// Lobby dimensions are in metres. The sliding doors sit at z=0.
+const lobby=new T.Group()
+hotel.add(lobby);lobby.position.set(0,-2.01,.9);lobby.scale.setScalar(.1)
+const matte=color=>new T.MeshLambertMaterial({color,emissive:color,emissiveIntensity:.22})
+const oak=matte(0x835236),plaster=matte(0xdac9ad),cream=matte(0xffe7be),walnut=matte(0x43261d),green=matte(0x285441),brass=matte(0xe1a554),rug=matte(0x902631)
+const line=new T.MeshBasicMaterial({color:0xffebb7})
+const wall=(...args)=>box(lobby,...args)
+wall(plaster,0,2.1,-15,11.4,4.3,.1)
+wall(cream,0,4.3,-7.5,11.4,.1,15)
+wall(oak,0,-.035,-7.5,11.4,.06,15)
+for(let j=-3;j<=3;j++)for(let i=0;i<10;i++)wall(plaster,j*1.6,.003,-.75-i*1.5,1.585,.018,1.488)
+wall(rug,0,.025,-4.9,2.85,.02,9.8)
+for(const side of [-1,1]){
+ wall(brass,side*1.31,.04,-4.9,.024,.008,9.8)
+ wall(walnut,side*5.63,2.1,-7.5,.1,4.3,15)
+ wall(oak,side*4.63,2.1,0,2,4.3,.12)
+ wall(brass,side*3.56,2.1,0,.11,4.3,.2)
+ wall(walnut,side*4.26,2.1,-14.8,2.8,4.2,.3)
+ for(let j=0;j<14;j++)wall(oak,side*(3+j*.19),2.1,-14.6,.085,4.2,.14)
+ wall(line,side*2.83,2.1,-14.72,.055,4.2,.15)
+ wall(oak,side*3.9,2,-.5,.35,4,.35)
+ wall(line,side*3.9,3.2,-6,.04,.06,11)
+ wall(line,side*2.65,4.22,-7,.065,.05,14)
+ for(let j=0;j<4;j++){
+  wall(brass,side*5.5,2,-2-j*3,.1,4,.15)
+  wall(line,side*5.39,2,-2-j*3,.08,1,.08)
+ }
+ for(let j=0;j<3;j++){
+  const x=side*(2.5+j*.44),h=2.95+.23*(j%2)
+  wall(brass,x,(4.3+h)/2,-10,.025,4.3-h,.025)
+  const globe=new T.Mesh(new T.SphereGeometry(.21,16,12),line)
+  globe.position.set(x,h,-10);lobby.add(globe)
+ }
+ wall(walnut,side*3.7,.39,-10,.7,.78,.7)
+ for(let j=0;j<13;j++){
+  const a=j*2.4
+  const leaf=wall(green,side*3.7+Math.sin(a)*.27,1.18+.05*(j%4),-10+Math.cos(a)*.3,.21,1.28,.08)
+  leaf.rotation.set(Math.cos(a)*.63,a,Math.sin(a)*.61)
+ }
+ wall(rug,side*4.5,.4,-6,1.45,.72,3.6)
+ wall(rug,side*5.06,.96,-6,.37,.68,3.6)
+ for(let j of [-1,1])wall(cream,side*4.75,1,-6+j,.45,.52,.72)
+}
+wall(walnut,0,.56,-10.6,5.8,1.12,1.32)
+for(let i=-23;i<=23;i++)wall(oak,i*.122,.61,-9.91,.089,.92,.08)
+wall(line,0,.16,-9.85,5.79,.025,.04)
+wall(cream,0,1.14,-10.55,6,.12,1.59)
+wall(brass,0,1.06,-9.78,5.91,.045,.035)
+face(lobby,5.4,1.5,0,2.86,-14.88,c=>{
+ c.textAlign='center';c.fillStyle='#452a20';c.font='bold 79px Georgia';c.fillText('The Unsolved',384,92)
+ c.font='30px Arial';c.fillText('R  E  C  E  P  T  I  O  N',384,165)
+})
+for(let i=0;i<4;i++)wall(walnut,-2.19+i*.14,1.39,-10.3,.115,.39,.29)
+wall(brass,1.94,1.42,-10.35,.055,.47,.055)
+wall(line,1.94,1.79,-10.35,.52,.35,.52)
+wall(black,0,1.225,-10.4,.74,.05,.45)
+wall(metal,0,1.4,-10.4,.15,.4,.1)
+wall(black,0,1.85,-10.36,1.95,1.18,.083)
+face(lobby,1.87,1.10,0,1.85,-10.31,c=>{
+ c.fillStyle='#16171c';c.fillRect(0,0,768,452)
+ c.fillStyle='#ff3844';c.fillRect(0,0,768,12)
+ c.fillStyle='white';c.font='bold 38px Arial';c.fillText('Front desk',36,73)
+ c.font='22px Arial';c.fillText('UNSOLVED   /   PMS',508,69)
+ for(let j=0;j<6;j++){
+  const x=36+j%3*235,y=110+Math.floor(j/3)*157
+  c.fillStyle='#28292f';c.fillRect(x,y,218,139)
+  c.fillStyle='white';c.font='bold 35px Arial';c.fillText('10'+(j+1),x+19,y+50)
+  c.fillStyle=['#78eabb','#ff9999','#ffdb8e'][j%3];c.font='25px Arial';c.fillText(['Vacant','Occupied','Cleaning'][j%3],x+19,y+103)
+ }
+})
+const monitor=lobby.children.at(-1)
+const doors=[-1,1].map(sign=>{
+ const g=new T.Group();lobby.add(g)
+ const glass=new T.MeshBasicMaterial({color:0x70a1ac,transparent:true,opacity:.25,depthWrite:false})
+ box(g,glass,0,2.1,0,3.56,4.2,.04)
+ for(let s of [-1,1])box(g,brass,1.75*s,2.1,0,.065,4.2,.11)
+ box(g,brass,-1.36*sign,1.64,.13,.065,1.03,.11)
+ box(g,brass,0,.12,0,3.53,.15,.11)
+ return g
+})
+const welcome=new T.PointLight(0xffe0b7,.46,1.6,1.5)
+welcome.position.set(0,3.7,-8);lobby.add(welcome)
+
 box(hotel,metal,0,-2.08,0,4,.13,2.85)
 // Batch repeated static details within each moving assembly.
 const detail=new T.BoxGeometry(1,1,1)
@@ -420,7 +544,7 @@ function render(now){
  current=reduce?target:mix(current,target,1-Math.exp(-dt*12))
  if(Math.abs(current-target)<.0005)current=target
  angle=reduce?turn:mix(angle,turn,1-Math.exp(-dt*14))
- const a=Math.min(2,Math.floor(current)),b=a+1,k=ease(current-a),burst=Math.sin(Math.PI*k)
+ const a=Math.min(2,Math.floor(current)),b=a+1,k=ease(Math.min(current,3)-a),burst=Math.sin(Math.PI*k)
  const intro=reduce||target>.01?0:Math.pow(1-clamp((now-born)/1550),3)
  phase+=reduce?0:dt
  const pitch=[.45,.27,.14,.24],yaw=[-.625,-.38,.33,-.43]
@@ -434,9 +558,24 @@ function render(now){
   o.material=front&&current<.5?scarlet:current>=2.5?black:metal
  }
  extras.forEach((g,i)=>{
-  const f=clamp(1-Math.abs(i-current)*7-intro*15)
+  const f=clamp(1-Math.abs(i-Math.min(3,current))*7-intro*15)
   g.visible=f>0;g.scale.setScalar(ease(f))
  })
+ const trip=clamp(current-3),approach=clamp(current-4),zoom=clamp(current-5)
+ const settle=ease(clamp(trip*1.45))
+ const dist=12.4/Math.min(1,camera.aspect)
+ root.rotation.x*=1-settle;root.rotation.y*=1-settle;root.rotation.z*=1-settle;root.position.y*=1-settle
+ camera.fov=mix(32,65,settle)-zoom*21
+ camera.position.y=-1.824*settle
+ const focal=.187/(2*Math.tan(22*Math.PI/180)*camera.aspect*Math.min(.91,540/canvas.clientWidth))
+ camera.position.z=dist*Math.pow(1.57/dist,ease(trip))-.99*approach-(.711-focal)*ease(zoom)
+ monitor.visible=current<5.88
+ canvas.style.filter=zoom>.89?'brightness('+mix(1,.38,clamp((zoom-.89)*10))+')':'' 
+ camera.updateProjectionMatrix()
+ parts[1].o.visible=current<2.98
+ doors.forEach((door,i)=>door.position.x=(i?1:-1)*(1.785+3.55*ease(clamp((current-3.76)*2.1))))
+ lobby.visible=current>2.92
+ $('#deskUI').classList.toggle('ready',current>5.90)
  renderer.render(scene,camera)
  if(!reduce||current!==target)draw()
 }
@@ -449,7 +588,7 @@ canvas.onlostpointercapture=()=>{drag=null;turn=0;draw()}
 draw()
 }catch(err){
  console.warn('Static preview',err)
- canvas.hidden=true;$('#fallback').hidden=false
+ $('#deskUI').classList.toggle('ready',target>5.5);draw=()=>$('#deskUI').classList.toggle('ready',target>5.5);canvas.hidden=true;$('#fallback').hidden=false
  $('#fallback').innerHTML=('<div>'+'<span></span>'.repeat(9)+'</div>').repeat(3)
 }
 }
