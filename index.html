@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Unsolved — Software & Design Studio</title>
+<title>Unsolved — The Cube</title>
 <style>
 *{box-sizing:border-box}
 :root{--red:#d92428;--ink:#201f1c;--line:#d9d6ce;--paper:#f8f7f2}
@@ -108,6 +108,82 @@ html{scroll-behavior:smooth}
 .copy h1{animation-delay:.1s}.copy p{animation-delay:.2s}.copy .actions{animation-delay:.3s}
 @keyframes enter{from{opacity:0;transform:translateY(22px)}}
 }
+:root{--ink:#f6f6f7;--paper:#090a0c;--line:#292a30;--red:#ff393e}
+body{background:var(--paper)}
+header{height:84px;margin:0 5.5vw;padding:0;border-bottom:1px solid var(--line)}
+.brand{letter-spacing:-1.7px;font-size:26px}
+nav{color:#ceced3}
+.pill{background:#ed2932;color:#fff;border-radius:8px;font-weight:600;box-shadow:0 6px 32px #d3132020}
+.pill:hover{background:#ff464c}
+header .pill{background:transparent;border:1px solid #53545a;box-shadow:none}
+p,.dark p{color:#abacb5}
+i{font:inherit;letter-spacing:inherit;color:var(--red)}
+.tag,.small{font-weight:400;letter-spacing:1.7px;color:#c2c2cc}
+.tag:before{box-shadow:0 0 14px #f44;width:7px;height:7px}
+h1,h2{font-weight:550;letter-spacing:-.078em;line-height:.99}
+h1{font-size:7.6vw}
+h2{font-size:6vw}
+.link{border-color:#676770}
+#reel{display:grid;grid-template-columns:48% 52%;position:relative}
+#stage{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1;align-self:start;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden}
+#stage:before{content:'';position:absolute;inset:4% 0;background:radial-gradient(ellipse closest-side,#44212770,transparent 95%),radial-gradient(ellipse closest-side,#262931,transparent);z-index:-1}
+#stage:after{content:'';position:absolute;inset:0;background-image:radial-gradient(#dadcf644 .75px,transparent 1px);background-size:25px 25px;mask-image:radial-gradient(ellipse,#000 5%,transparent 73%);z-index:-1}
+#gl{width:100%;height:100%;cursor:grab;touch-action:pan-y;display:block}
+#gl:active{cursor:grabbing}
+#label{position:absolute;bottom:6%;display:flex;align-items:center;justify-content:center;gap:14px}
+#label button{border-radius:100%;border:1px solid #484850;width:36px;height:36px;font:18px Arial}
+#label button:hover{border-color:var(--red)}
+#label span{min-width:155px;text-align:center}
+#chapters{grid-column:1;grid-row:1}
+.chapter{padding:0 0 0 5.5vw;min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;align-items:flex-start}
+.chapter:first-child{min-height:calc(100svh - 84px);padding-bottom:42px}
+.chapter p{max-width:36ch}
+.chapter .actions{gap:22px}
+#reel .chapter h2{font-size:6.4vw}
+#stage{margin-top:-84px}
+#chapters .strip{left:5.5vw;bottom:6%;height:36px}
+#chapters .strip a{color:#b3b3bc}
+#chapters .circle{border-color:#494950}
+#chapters .tag{letter-spacing:1.8px}
+#chapters h1 i{background:linear-gradient(175deg,#fff,#84858d);background-clip:text;color:transparent}
+#chapters h1 b{color:var(--red)}
+#hotel,.dark{background:#101115}
+.hotel{background:linear-gradient(150deg,#202127,#101014);border:1px solid #34353a}
+.rooms button{background:#323339}
+.rooms .lit,.rooms button:hover{background:#ed3038;color:white;box-shadow:0 0 25px #ff203120}
+.panel{background:#15161a;border:1px solid #37383e;border-radius:14px}
+#demo{box-shadow:0 0 90px #ff30300c}
+select{padding:9px 14px;background:#292a31;border:1px solid #52535a;border-radius:8px;color:white}
+meter{accent-color:#ff3030}
+footer{background:radial-gradient(ellipse at 85% 150%,#730916,transparent 66%)}
+footer h2{font-size:10vw}
+#fallback{position:absolute;width:36%;aspect-ratio:1;transform:rotateX(-26deg) rotateY(38deg);transform-style:preserve-3d}
+#fallback div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#b61117}
+#fallback div:nth-child(2){transform-origin:left;transform:rotateY(-90deg) translateX(-100%)}
+#fallback div:nth-child(3){transform-origin:top;transform:rotateX(90deg) translateY(-100%)}
+#fallback span{background:linear-gradient(130deg,#696b73,#111217);border-radius:6%;border:1px solid #929297}
+#fallback div:first-child span:nth-child(5){background:#ff2730}
+@media(max-width:800px){
+header{height:68px}.brand{font-size:23px}
+#reel{display:block}
+#stage{height:44svh;min-height:240px;max-height:460px;margin:0;background:var(--paper);z-index:2}
+#stage:before{inset:0}
+#gl{height:94%;margin-top:-20px}
+#label{bottom:1%;gap:10px}
+#label span{font-size:9px;min-width:124px}
+#label button{width:30px;height:30px;font-size:16px}
+.chapter,.chapter:first-child{padding:30px 6vw 60px;min-height:62svh;justify-content:flex-start;scroll-margin-top:min(44svh,460px)}
+.chapter:first-child{min-height:calc(56svh - 68px);padding-bottom:48px}
+.chapter .strip{display:none}
+#chapters h1,#reel .chapter h2{font-size:14vw;margin:18px 0}
+#chapters p{font-size:16px}
+#chapters .tag{font-size:9px}
+.chapter .actions{gap:16px}
+.chapter .pill,.chapter .link{font-size:14px}
+h2{font-size:12vw}
+#pms h1{font-size:13vw}
+footer h2{font-size:14vw}
+}
 </style></head>
 <body>
 <header>
@@ -116,27 +192,30 @@ html{scroll-behavior:smooth}
 <a class="pill" href="#contact">Let’s talk <b>↗︎</b></a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
 <main id="home">
-<section class="hero">
-<div class="copy"><div class="tag">Independent software & design studio</div>
-<h1>What’s left<br><i>unsolved?</i></h1>
-<p>We build websites, custom software and hotel management tools for the people running the business.</p>
-<div class="actions"><a class="pill" href="#services">Our services <b>↓</b></a><a class="link" href="/pms">Meet our PMS ↗︎</a></div></div>
-<canvas id="art" aria-label="A single scarlet cord loops into a question mark"></canvas>
-<div class="row strip"><a class="small" href="#services"><span class="circle">↓</span>Follow the thread</a><button class="small" id="replay"><span class="circle">↻</span>Replay</button></div>
-</section>
-<section class="block grid" id="services"><div><div class="tag">01 / Services</div><h2>Where’s the<br><i>friction?</i></h2><p>We’re Unsolved IT Solutions, based in Ahmedabad. Show us where your team gets stuck or customers drop off. That’s where we start designing.</p></div>
-<div><details open><summary>Custom software</summary><p>Replace scattered spreadsheets with one place to track orders, manage staff and see what needs attention.</p></details>
-<details><summary>Websites & apps</summary><p>From a photographer’s portfolio to a booking app, we design each screen around the next action your customer needs to take.</p></details>
-<details><summary>Brand & content</summary><p>Logos, visual identities, social media and campaigns that carry the same voice from a visiting card to a phone screen.</p></details></div></section>
-<svg id="stroke" viewBox="0 0 1400 120" preserveAspectRatio="none"><path pathLength="1" d="M-5 15C350 12 560 155 688 66C790 -16 606 -13 653 62S1020 116 1410 58"/></svg>
-<section class="block grid dark" id="hotel"><div><div class="tag">02 / Unsolved Hotel PMS</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
+<div id="reel">
+<div id="stage">
+<canvas id="gl" aria-label="Drag horizontally to rotate the 3D model"></canvas>
+<div id="fallback" hidden></div>
+<div id="label"><button id="prev" aria-label="Previous model">←</button><span class="small">01 / The cube</span><button id="next" aria-label="Next model">→</button></div>
+</div>
+<div id="chapters">
+<section class="chapter" id="cube"><div class="tag">Unsolved IT Solutions</div>
+<h1>Complexity,<br><i>simplified</i><b>.</b></h1>
+<p>We build websites, apps and hotel software that bring the moving parts of your business together.</p>
+<div class="actions"><a class="pill" href="#services">Our services ↓</a><a class="link" href="/pms">Explore Hotel PMS ↗︎</a></div>
+<div class="strip"><a href="#services" class="small"><span class="circle">↓</span>Scroll to transform</a></div></section>
+<section class="chapter" id="services"><div class="tag">01 / Websites & branding</div><h2>First impressions<br><i>that last.</i></h2><p>From the first sketch of your logo to the last step of a booking, we design how people experience your business online.</p><div class="actions"><a class="link" href="#work">See selected work ↓</a></div></section>
+<section class="chapter" id="apps"><div class="tag">02 / Apps & custom software</div><h2>Work from<br><i>anywhere.</i></h2><p>Replace scattered messages and spreadsheets with an app that puts orders, stock and daily tasks in your team’s hands.</p><div class="actions"><a class="link" href="#contact">Discuss your project ↗︎</a></div></section>
+<section class="chapter" id="building"><div class="tag">03 / Unsolved Hotel PMS</div><h2>Every floor.<br><i>One view.</i></h2><p>See which rooms are ready, which guests are arriving and which bills are due. From ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" href="/pms">Try the demo ↗︎</a><a class="link" href="#hotel">Inside the hotel ↓</a></div></section>
+</div></div>
+<section class="block grid dark" id="hotel"><div><div class="tag">04 / Hotel operations</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
 <div class="hotel"><div class="small">Explore the hotel · Select a window</div><div class="rooms"></div><h3></h3><p aria-live="polite"></p></div></section>
-<section class="block work" id="work"><div class="tag">03 / Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
+<section class="block work" id="work"><div class="tag">05 / Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
 <a href="https://www.sanjaysolankiphotography.in"><img src="/src/assets/sanjaysolanki.png" alt="Photography portfolio" loading="lazy"><h3>Sanjay Solanki Photography ↗︎</h3></a>
 <a href="https://www.instagram.com/cafe_buntea/"><img src="/src/assets/buntea.png" alt="Café Buntea" loading="lazy"><h3>Café Buntea ↗︎</h3></a></div></section>
 </main>
 <main hidden id="pms">
-<section class="grid block"><div><div class="tag">Unsolved Hotel PMS</div><h1>From arrival<br><i>to checkout.</i></h1><p>Manage reservations, rooms, bills and housekeeping from one dashboard. Starting at ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" data-chat="the hotel pilot">Join the pilot <b>↗︎</b></a><a class="link" href="#plans">Compare plans ↓</a></div></div>
+<section class="grid block"><div><div class="tag">Unsolved Hotel PMS</div><h1>Arrival to<br><i>checkout.</i></h1><p>Manage reservations, rooms, bills and housekeeping from one dashboard. Starting at ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" data-chat="the hotel pilot">Join the pilot <b>↗︎</b></a><a class="link" href="#plans">Compare plans ↓</a></div></div>
 <article class="panel" id="demo" aria-live="polite"></article></section>
 <section class="block grid dark"><div><div class="tag">Inside the PMS</div><h2>Beyond the<br><i>front desk.</i></h2></div><div id="features"></div></section>
 <section class="block" id="plans"><div class="tag">Annual pricing</div><h2>Choose your <i>plan.</i></h2>
@@ -192,98 +271,186 @@ $('.rooms').append(b)
 b.onclick=()=>{$('.lit')?.classList.remove('lit');b.classList.add('lit');$('.hotel h3').textContent=name;$('.hotel p').textContent=desc}
 })
 $('.rooms button:nth-child(8)').click()
-const art=$('#art'),out=art.getContext('2d'),buffer=document.createElement('canvas'),ctx=buffer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
-curve.setAttribute('d','M 805 540 C 586 640 528 393 392 478 C 299 536 451 584 466 493 C 487 361 139 486 114 286 C 82 39 525 -3 510 202 C 506 299 291 276 278 366')
-const length=curve.getTotalLength(),samples=[]
-for(let j=0;j<length;j+=.72){
-const p=curve.getPointAtLength(j),q=curve.getPointAtLength(j+1)
-samples.push([p.x,p.y,Math.atan2(q.y-p.y,q.x-p.x),Math.min(1,j/1200)])
 }
-let frame,scale,offset,start,last=0
-function paint(t){
-const count=Math.floor(samples.length*t)
-if(count<last){buffer.width=art.width;last=0}
-if(!count)return
-const colors=['#630509','#a00912','#dd101b','#ff3541','#ff6264','#ff2630','#f00e19','#cb0712','#8a030c','#520208']
-const grad=ctx.createLinearGradient(0,-1,0,1)
-colors.forEach((c,i)=>grad.addColorStop(i/9,c))
-for(let j=last;j<count;j++){
-const [x,y,a,f]=samples[j],r=5+23*f,cs=Math.cos(a),sn=Math.sin(a)
-ctx.setTransform(cs*scale,sn*scale,-sn*r*scale,cs*r*scale,x*scale,y*scale+offset)
-ctx.fillStyle=grad;ctx.fillRect(-1.2,-1,2.4,2)
-for(let m=0;m<9;m++){
-const v=Math.sin(j*.39+m*2.3)
-ctx.fillStyle='rgba(65,0,0,'+(.085+.07*v)+')'
-ctx.fillRect(-.8,(m-4)*.214+.06*Math.sin(j*.39+m),1.6,.05)
+</script>
+<script type="module">
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+const $=s=>document.querySelector(s)
+if(!$('#home').hidden){
+const canvas=$('#gl'),chapters=[...document.querySelectorAll('.chapter')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let stops=[],target=0,current=0,visible=true,draw,turn=0,drag=null,angle=0
+const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t
+function update(){
+ const y=scrollY
+ target=0
+ for(let i=1;i<4;i++)target+=clamp(((y-stops[i-1])/(stops[i]-stops[i-1])-.2)/.69)
+ const n=Math.round(target)
+ $('#label span').textContent=['01 / The cube','02 / Laptop','03 / Mobile','04 / Hotel'][n]
+ draw?.()
 }
+function measure(){
+ const top=innerWidth<=800?$('#stage').clientHeight:0
+ stops=chapters.map((el,i)=>i?el.getBoundingClientRect().top+scrollY-top:0)
+ update()
 }
-last=count
-out.setTransform(1,0,0,1,0,0)
-out.clearRect(0,0,art.width,art.height)
-out.drawImage(buffer,0,0)
-out.setTransform(scale,0,0,scale,0,offset)
-function ball(x,y,r){
-if(!r)return
-let g=out.createRadialGradient(x-r*.36,y-r*.5,0,x,y,r)
-;['#ff8b86','#ff3a40','#f00d19','#c00611','#7c050b'].forEach((c,i)=>g.addColorStop(i/4,c))
-out.fillStyle=g;out.beginPath();out.arc(x,y,r,0,7);out.fill()
+for(const id of ['prev','next'])$('#'+id).onclick=()=>scrollTo({top:stops[(Math.round(target)+(id==='prev'?3:1))%4],behavior:reduce?'instant':'smooth'})
+addEventListener('scroll',update,{passive:true})
+addEventListener('resize',measure)
+measure()
+try{
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.1,60),root=new T.Group()
+scene.add(root)
+const studio=document.createElement('canvas');studio.width=1024;studio.height=512
+const env=studio.getContext('2d')
+env.fillStyle='#17181f';env.fillRect(0,0,1024,512)
+for(const [x,y,w,h,color] of [[0,20,1024,108,'#f6f7ff'],[0,133,1024,15,'#525361'],[65,170,108,225,'#e0e4f1'],[210,170,10,225,'#fff'],[440,150,135,135,'#a7afc2'],[695,180,48,210,'#fff'],[755,180,9,210,'#d3d8e4'],[840,320,175,32,'#ff1126'],[0,450,1024,20,'#b21123']]){
+ env.fillStyle=color;env.fillRect(x,y,w,h)
 }
-let [x,y,a,f]=samples[count-1]
-ball(x,y,5+23*f)
-const b=Math.max(0,(t-.86)/.14)
-out.shadowColor='#44000055';out.shadowBlur=18*scale;out.shadowOffsetY=14*scale
-ball(268,492,36*b)
-out.shadowColor='transparent'
+const map=new T.CanvasTexture(studio)
+map.mapping=T.EquirectangularReflectionMapping;map.colorSpace=T.SRGBColorSpace
+scene.environment=map
+const geo=new RoundedBoxGeometry(1,1,1,2,.065)
+const metal=new T.MeshStandardMaterial({color:0x646872,metalness:.9,roughness:.29})
+const black=new T.MeshStandardMaterial({color:0x24262c,metalness:.75,roughness:.32})
+const scarlet=new T.MeshStandardMaterial({color:0xff0b18,metalness:.43,roughness:.21,emissive:0xbb0006,emissiveIntensity:.66})
+const led=new T.MeshBasicMaterial({color:0xff2436})
+const light=new T.DirectionalLight(0xfffaff,2.1);light.position.set(-3,6,4);scene.add(light)
+const rim=new T.DirectionalLight(0xff1d25,3);rim.position.set(4,-4,-3);scene.add(rim)
+function box(parent,material,x,y,z,w,h,d){
+ const o=new T.Mesh(geo,material);o.position.set(x,y,z);o.scale.set(w,h,d);parent.add(o);return o
 }
-function size(){
-const d=Math.min(devicePixelRatio,2)
-art.width=art.clientWidth*d;art.height=art.clientHeight*d
-scale=Math.min(art.width/666,art.height/655)
-offset=(art.height-650*scale)/2
-buffer.width=art.width;buffer.height=art.height;last=0;paint(1)
+const extras=Array.from({length:4},()=>{const g=new T.Group();root.add(g);return g})
+const parts=[]
+for(let i=0;i<27;i++){
+ const x=i%3-1,y=Math.floor(i/3)%3-1,z=Math.floor(i/9)-1
+ const o=box(root,metal,0,0,0,1,1,1)
+ const front=x===0&&y===0&&z===1
+ const data=[[x*1.065,y*1.065,z*1.065+(front?.21:0),1,1,1],
+ i<15?[(i%5-2)*.9,(Math.floor(i/5)-1)*.89+.35,0,.9,.89,.17]:[((i-15)%4-1.5)*1.15,-1.07,Math.floor((i-15)/4)*.82,1.15,.15,.82],
+ [x*.73,(Math.floor(i/3)-4)*.464,0,.73,.464,.26],
+ [x*1.14,(Math.floor(i/3)-4)*.45,0,1.12,.435,1.8]]
+ parts.push({o,data,front,x,y,z})
 }
-function replay(){
-cancelAnimationFrame(frame)
-start=performance.now()
-function tick(now){
-const t=Math.min(1,Math.max(0,(now-start)/1750))
-paint(t*t*(3-2*t))
-if(t<1)frame=requestAnimationFrame(tick)
+for(let i=-1;i<=1;i++){
+ box(extras[0],led,i*1.065,0,0,.88,3.06,3.06)
+ box(extras[0],led,0,i*1.065,0,3.06,.88,3.06)
 }
-frame=requestAnimationFrame(tick)
+function face(parent,w,h,x,y,z,paint){
+ const sheet=document.createElement('canvas')
+ sheet.width=768;sheet.height=Math.round(768*h/w)
+ const ctx=sheet.getContext('2d');paint(ctx,sheet.width,sheet.height)
+ const tex=new T.CanvasTexture(sheet);tex.colorSpace=T.SRGBColorSpace
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,transparent:true}))
+ m.position.set(x,y,z);parent.add(m)
 }
-size()
-if(!reduce)replay()
-$('#replay').onclick=replay
-let width=innerWidth
-addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;size()}})
-const trail=document.createElementNS(curve.namespaceURI,'svg')
-trail.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;z-index:2'
-trail.innerHTML='<path pathLength="1" fill="none" stroke="#ed3036" stroke-width="3" stroke-linecap="round"/><circle r="6" fill="#ed3036"/>'
-document.body.append(trail)
-const wire=trail.firstChild,tip=trail.lastChild
-function layoutWire(){
- const w=document.documentElement.clientWidth,x=w*.03,
- y=id=>$(id).getBoundingClientRect().top+scrollY
- const top=y('#services'),a=y('#hotel'),b=y('#work'),c=y('#contact')
- trail.setAttribute('width',w);trail.setAttribute('height',c+65)
- wire.setAttribute('d',`M ${w} ${top-100} Q ${w-x} ${top-90} ${w-x} ${top} V ${a-90} Q ${w-x} ${a} ${w*.83} ${a} H ${w*.16} Q ${x} ${a} ${x} ${a+80} V ${b-60} Q ${x} ${b} ${w*.15} ${b} H ${w*.86} Q ${w-x} ${b} ${w-x} ${b+75} V ${c-45} Q ${w-x} ${c} ${w*.88} ${c} H ${w*.49} q -22 0 -22 22 v 20`)
- scrollThread()
+face(extras[0],.75,.75,0,0,1.78,c=>{
+ c.strokeStyle='white';c.lineWidth=72;c.lineCap='round'
+ c.beginPath();c.moveTo(160,202);c.lineTo(160,435);c.bezierCurveTo(160,680,500,680,500,435);c.lineTo(500,202);c.stroke()
+ c.beginPath();c.moveTo(325,202);c.lineTo(325,402);c.bezierCurveTo(325,590,640,590,640,402);c.stroke()
+})
+face(extras[1],4.33,2.49,0,.35,.093,(c,w,h)=>{
+ c.fillStyle='#131519';c.fillRect(0,0,w,h)
+ c.fillStyle='#fff';c.font='bold 29px Arial';c.fillText('unsolved',40,55)
+ c.font='bold 84px Arial';c.fillText('Built around',38,208);c.fillText('your',38,293)
+ c.fillStyle='#ff3840';c.fillText('business.',235,293);c.fillRect(42,344,134,42)
+ c.fillStyle='white';c.font='bold 18px Arial';c.fillText('Get in touch',56,371)
+ for(let i=0;i<3;i++)c.fillRect(672,35+i*10,44,3)
+})
+for(let j=0;j<4;j++)for(let k=0;k<12;k++)box(extras[1],black,(k-5.5)*.32,-.97,.29+j*.28,.285,.055,.23)
+box(extras[1],black,0,-.99,1.7,1.47,.025,.66)
+face(extras[2],2.04,4,0,0,.14,(c,w,h)=>{
+ c.fillStyle='#131519';c.fillRect(0,0,w,h)
+ c.fillStyle='#000';c.fillRect(282,28,204,46)
+ c.fillStyle='white';c.font='bold 66px Arial';c.fillText('Today’s tasks',50,213)
+ c.fillStyle='#f63140';c.fillRect(48,290,672,320)
+ c.fillStyle='white';c.font='bold 92px Arial';c.fillText('08 / 12',90,451);c.font='42px Arial';c.fillText('Tasks complete',90,528)
+ for(let i=0;i<4;i++){
+ c.fillStyle='#292a31';c.fillRect(48,673+170*i,672,143)
+ c.fillStyle='#fff';c.fillText(['Review orders','Check stock','Send invoices','Plan deliveries'][i],88,761+i*170)
+ c.strokeStyle='#ff3c45';c.lineWidth=7;c.strokeRect(620,720+i*170,44,44)
+ }
+})
+const hotel=extras[3],gold=new T.MeshBasicMaterial({color:0xffd39b})
+for(let floor=0;floor<7;floor++){
+ const y=-1.34+floor*.45
+ for(let j=0;j<9;j++){
+  const x=(j-4)*.36
+  box(hotel,(floor*7+j*3)%5<3?gold:black,x,y,.914,.234,.279,.05)
+  if(j<5)for(let side of [-1,1])box(hotel,(floor+j)%3?gold:black,side*1.715,y,(j-2)*.34,.05,.28,.22)
+ }
 }
-new ResizeObserver(layoutWire).observe(document.body)
-function scrollThread(){
-const progress=reduce?1:Math.max(0,Math.min(1,(scrollY-innerHeight*.24)/Math.max(1,document.body.offsetHeight-innerHeight*1.24)))
-wire.style.strokeDasharray='1'
-wire.style.strokeDashoffset=1-progress
-const pt=wire.getPointAtLength(wire.getTotalLength()*progress)
-tip.setAttribute('cx',pt.x);tip.setAttribute('cy',pt.y)
-trail.style.visibility=progress?'visible':'hidden'
-
-const line=$('#stroke path')
-line.style.strokeDasharray='1'
-line.style.strokeDashoffset=reduce?0:Math.min(1,Math.max(0,($('#stroke').getBoundingClientRect().top/innerHeight-.28)*1.6))
+for(let y of [-1.55,1.58,2.05])box(hotel,y===1.58?led:metal,0,y,0,3.64,.09,1.99)
+box(hotel,black,0,1.8,.916,3.41,.38,.04)
+face(hotel,2.1,.35,0,1.8,.945,c=>{c.fillStyle='#fff';c.font='bold 99px Arial';c.fillText('H  O  T  E  L',85,103)})
+box(hotel,scarlet,0,-1.55,1.15,1.5,.1,.73)
+box(hotel,gold,0,-1.81,.93,.71,.45,.12)
+box(hotel,metal,0,-2.08,0,4,.13,2.85)
+// Batch repeated static details within each moving assembly.
+const detail=new T.BoxGeometry(1,1,1)
+for(const group of extras){
+ const batches=new Map()
+ for(const mesh of group.children){
+  if(mesh.geometry!==geo)continue
+  if(!batches.has(mesh.material))batches.set(mesh.material,[])
+  batches.get(mesh.material).push(mesh)
+ }
+ for(const [material,items] of batches){
+  if(items.length<4)continue
+  const batch=new T.InstancedMesh(detail,material,items.length)
+  items.forEach((mesh,i)=>{mesh.updateMatrix();batch.setMatrixAt(i,mesh.matrix);group.remove(mesh)})
+  batch.instanceMatrix.needsUpdate=true
+  group.add(batch)
+ }
 }
-layoutWire();addEventListener('scroll',scrollThread,{passive:true})
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(w,h,false)
+ camera.aspect=w/h;camera.position.z=12.4/Math.min(1,camera.aspect);camera.updateProjectionMatrix()
+}
+new ResizeObserver(()=>{resize();draw?.()}).observe(canvas);resize()
+let raf=0,then=0,born=performance.now(),phase=0
+const ease=t=>t*t*(3-2*t)
+function render(now){
+ raf=0
+ if(!visible||document.hidden)return
+ const dt=Math.max(0,Math.min(.16,(now-then)/1000));then=now
+ current=reduce?target:mix(current,target,1-Math.exp(-dt*12))
+ if(Math.abs(current-target)<.0005)current=target
+ angle=reduce?turn:mix(angle,turn,1-Math.exp(-dt*14))
+ const a=Math.min(2,Math.floor(current)),b=a+1,k=ease(current-a),burst=Math.sin(Math.PI*k)
+ const intro=reduce||target>.01?0:Math.pow(1-clamp((now-born)/1550),3)
+ phase+=reduce?0:dt
+ const pitch=[.45,.27,.14,.24],yaw=[-.625,-.38,.33,-.43]
+ root.rotation.set(mix(pitch[a],pitch[b],k)+.036*Math.sin(phase*.8),mix(yaw[a],yaw[b],k)+angle+.11*Math.sin(phase*.55)+burst*.74+intro*2,.04*Math.sin(phase*.63)+burst*.32,'XYZ')
+ root.position.y=.075*Math.sin(phase*1.2)
+ const expand=burst*.8+intro*3.8
+ for(const {o,data,x,y,z,front} of parts){
+  const v=data[a].map((n,i)=>mix(n,data[b][i],k))
+  o.position.set(v[0]+x*expand,v[1]+y*expand,v[2]+z*expand)
+  o.scale.set(v[3],v[4],v[5]);o.rotation.set(expand*y*.48,expand*x*.64,expand*z*.48)
+  o.material=front&&current<.5?scarlet:current>=2.5?black:metal
+ }
+ extras.forEach((g,i)=>{
+  const f=clamp(1-Math.abs(i-current)*7-intro*15)
+  g.visible=f>0;g.scale.setScalar(ease(f))
+ })
+ renderer.render(scene,camera)
+ if(!reduce||current!==target)draw()
+}
+draw=()=>{if(!raf)raf=requestAnimationFrame(render)}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)draw()}).observe(canvas)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,turn]}
+canvas.onpointermove=e=>{if(drag){turn=drag[1]+(e.clientX-drag[0])*.012;draw()}}
+canvas.onlostpointercapture=()=>{drag=null;turn=0;draw()}
+draw()
+}catch(err){
+ console.warn('Static preview',err)
+ canvas.hidden=true;$('#fallback').hidden=false
+ $('#fallback').innerHTML=('<div>'+'<span></span>'.repeat(9)+'</div>').repeat(3)
+}
 }
 </script></body></html>
