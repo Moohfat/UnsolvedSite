@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Unsolved — Software & Design Studio</title>
+<title>Unsolved — What if it could be simpler?</title>
 <style>
 *{box-sizing:border-box}
 :root{--red:#d92428;--ink:#201f1c;--line:#d9d6ce;--paper:#f8f7f2}
@@ -108,32 +108,117 @@ html{scroll-behavior:smooth}
 .copy h1{animation-delay:.1s}.copy p{animation-delay:.2s}.copy .actions{animation-delay:.3s}
 @keyframes enter{from{opacity:0;transform:translateY(22px)}}
 }
+:root{--paper:#fcfbf9;--ink:#161516;--line:#dfddda;--red:#e01c28}
+body{background:var(--paper)}
+header{padding:0;margin:0 5vw;height:86px;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-1.8px}
+.brand b{font-size:30px;color:white;background:var(--red);line-height:36px;width:36px;text-align:center;border-radius:50%;transform:rotate(12deg)}
+nav{gap:2.5vw}
+header .pill{background:var(--ink)}
+#story{display:grid;grid-template-columns:52% 48%;position:relative}
+#stage{position:sticky;grid-area:1/2;top:0;align-self:start;height:100svh;margin-top:-86px;isolation:isolate;overflow:hidden}
+#symbol{width:100%;height:95%;position:absolute;top:3%;cursor:grab;touch-action:pan-y}
+#symbol:active{cursor:grabbing}
+#stage:before{content:'';position:absolute;inset:9% 0 4%;background:radial-gradient(ellipse closest-side,#fae4e1,transparent 94%);z-index:-2}
+#shadow{position:absolute;top:82%;left:28%;width:44%;height:5%;background:radial-gradient(ellipse,#8a140c36,transparent 64%);filter:blur(6px);z-index:-1}
+#pages{grid-area:1/1}
+.page{padding:0 0 0 5vw;min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative}
+.page:first-child{min-height:calc(100svh - 86px);padding-bottom:5vh}
+.page h1,.page h2{font-size:7.25vw;font-weight:550;letter-spacing:-.08em;line-height:.97;margin:28px 0}
+.page h1 i,.page h2 i{font-size:1.05em;color:var(--red);letter-spacing:-.07em}
+.page p{max-width:37ch}
+.page .tag{letter-spacing:1.8px}
+.page .pill,.red{background:var(--red)}
+.page .pill:hover,.red:hover{background:var(--ink);color:white}
+#turns,#progress{display:flex;align-items:center;gap:15px}
+#turns{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#turns button{border-radius:100%;border:1px solid #ccc;width:39px;height:39px;font-size:19px}
+#turns button:hover{background:var(--ink);color:white}
+#turns span{min-width:146px;text-align:center}
+#progress{position:absolute;bottom:5%;height:39px}
+#progress span{width:90px;height:1px;background:var(--red)}
+#replay{display:flex;gap:9px;align-items:center}
+#replay b{font-size:21px}
+#projects h2,#stay h2,#talk h2{font-size:6.2vw}
+#projects .grid{width:100%;gap:16px}
+#projects h3{font-size:clamp(17px,1.5vw,30px)}
+#projects img{border-radius:10px;border:1px solid var(--line)}
+#services details{width:90%;padding:15px 0}
+#services summary{font-size:clamp(19px,1.8vw,31px)}
+#services details p{font-size:16px}
+#hotel .hotel{border-radius:20px;background:#29272a}
+#hotel{background:#191819;color:white}
+#hotel p{color:#ddd}
+#stay .actions{gap:16px}
+#pms select{padding:7px 13px;background:white;border:1px solid #ccc;border-radius:16px}
+#pms h1{font-size:7vw}
+#pms h1 i,footer i{color:var(--red)}
+#fallback{position:absolute;inset:0;text-align:center;align-content:center;color:var(--red);font-weight:bold;font-size:min(35vw,55vh)}
+#access{border:1px solid var(--line);padding:20px;border-radius:17px;background:white;width:100%;margin-top:18px;animation:unfold .55s both;transform-origin:left}
+#access .row{gap:7px;flex-wrap:wrap}
+#access p{font-size:15px;margin-top:10px}
+#access a{font-size:15px;display:inline-block;color:var(--red);padding-top:15px}
+#access strong{font-size:24px;letter-spacing:-1px}
+@keyframes unfold{from{transform:perspective(900px) rotateY(75deg);opacity:0}}
+@media(max-width:800px){
+header{height:66px}.brand{font-size:23px}.brand b{font-size:23px;line-height:29px;width:29px}
+nav{left:-5vw;width:100vw}
+#story{display:block}
+#stage{height:43svh;min-height:230px;max-height:480px;margin:0;z-index:2;background:var(--paper)}
+#symbol{height:calc(100% - 20px);top:-3%}
+#shadow{top:78%}
+#turns{bottom:4px;gap:10px}
+#turns span{min-width:124px}
+#turns button{width:31px;height:31px;font-size:16px}
+.page,.page:first-child{padding:26px 6vw 46px;min-height:64svh;justify-content:flex-start;scroll-margin-top:clamp(230px,43svh,480px)}
+.page:first-child{min-height:calc(57svh - 66px)}
+.page h1,.page h2,#projects h2,#stay h2,#talk h2{font-size:13vw;margin:17px 0}
+.page p{font-size:16px}
+.page .actions{margin-top:20px;gap:15px}
+.page .pill,.page .link{font-size:14px}
+#services details{width:100%;padding:11px 0}
+#progress{display:none}
+#projects .grid{grid-template-columns:1fr 1fr;gap:10px}
+#projects h3{margin-top:8px}
+#pms h1{font-size:13vw}
+#fallback{font-size:31svh}
+}
+@media(prefers-reduced-motion:reduce){#access{animation:none}}
+#pause{position:absolute;top:14%;right:8%;color:white;background:#201e20;border-radius:22px;padding:9px 17px;font-size:14px}
+@media(max-width:800px){#pause{top:15px;right:4%}}
 </style></head>
 <body>
 <header>
-<a class="brand" href="/" aria-label="Unsolved home"><svg viewBox="0 0 42 40" fill="none" stroke="#db2429" stroke-width="7" stroke-linecap="round"><path d="M5 6v16a13 13 0 0 0 26 0V6M16 6v15a10 10 0 0 0 20 0" transform="skewX(-6) translate(2 0)"/></svg>unsolved</a>
-<nav id="links"><a href="/#services">Services</a><a href="/pms">Hotel PMS</a><a href="/#work">Our work</a></nav>
-<a class="pill" href="#contact">Let’s talk <b>↗︎</b></a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+<a class="brand" href="/" aria-label="Unsolved home"><b>?</b>unsolved</a>
+<nav id="links"><a href="/#services">Services</a><a href="/pms">Hotel PMS</a><a href="/#projects">Our work</a></nav>
+<a class="pill" href="#talk">Let’s talk <b>↗︎</b></a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
 <main id="home">
-<section class="hero">
-<div class="copy"><div class="tag">Independent software & design studio</div>
-<h1>What’s left<br><i>unsolved?</i></h1>
-<p>We build websites, custom software and hotel management tools for the people running the business.</p>
-<div class="actions"><a class="pill" href="#services">Our services <b>↓</b></a><a class="link" href="/pms">Meet our PMS ↗︎</a></div></div>
-<canvas id="art" aria-label="A single scarlet cord loops into a question mark"></canvas>
-<div class="row strip"><a class="small" href="#services"><span class="circle">↓</span>Follow the thread</a><button class="small" id="replay"><span class="circle">↻</span>Replay</button></div>
-</section>
-<section class="block grid" id="services"><div><div class="tag">01 / Services</div><h2>Where’s the<br><i>friction?</i></h2><p>We’re Unsolved IT Solutions, based in Ahmedabad. Show us where your team gets stuck or customers drop off. That’s where we start designing.</p></div>
-<div><details open><summary>Custom software</summary><p>Replace scattered spreadsheets with one place to track orders, manage staff and see what needs attention.</p></details>
-<details><summary>Websites & apps</summary><p>From a photographer’s portfolio to a booking app, we design each screen around the next action your customer needs to take.</p></details>
-<details><summary>Brand & content</summary><p>Logos, visual identities, social media and campaigns that carry the same voice from a visiting card to a phone screen.</p></details></div></section>
-<svg id="stroke" viewBox="0 0 1400 120" preserveAspectRatio="none"><path pathLength="1" d="M-5 15C350 12 560 155 688 66C790 -16 606 -13 653 62S1020 116 1410 58"/></svg>
-<section class="block grid dark" id="hotel"><div><div class="tag">02 / Unsolved Hotel PMS</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
-<div class="hotel"><div class="small">Explore the hotel · Select a window</div><div class="rooms"></div><h3></h3><p aria-live="polite"></p></div></section>
-<section class="block work" id="work"><div class="tag">03 / Selected work</div><h2>Out in <i>the world.</i></h2><div class="grid">
+<div id="story">
+<div id="stage"><div id="shadow"></div><canvas id="symbol" aria-label="Drag to turn the red sculpture, or scroll to transform it"></canvas><div hidden id="fallback">?</div>
+<button id="pause" hidden>Ⅱ Pause</button><div id="turns"><button id="prev" aria-label="Previous chapter">←</button><span class="small">01 / The question</span><button id="next" aria-label="Next chapter">→</button></div></div>
+<div id="pages">
+<section class="page" id="start"><div class="tag">Unsolved IT Solutions</div><h1>What if it<br>could be<br><i>simpler?</i></h1><p>We build websites, custom apps and hotel software around the way you work.</p><div class="actions"><button id="play" class="pill">Play the story →</button><a class="link" href="#stay">Hotel PMS ↗︎</a></div>
+<div class="small" id="progress"><span></span><button id="replay"><b>↻</b> Replay intro</button></div></section>
+<section class="page" id="about"><div class="tag">Our studio</div><h2>Who’s<br><i>Unsolved?</i></h2><p>We’re a software and design studio in Ahmedabad. We start by asking where work slows down, from a customer’s first click to a guest’s final bill.</p><div class="actions"><a class="link" href="#services">See what we build ↓</a></div></section>
+<section class="page" id="services"><div class="tag">Services</div><h2>What do<br><i>you need?</i></h2>
+<details open><summary>A website that brings in enquiries</summary><p>We design portfolios, landing pages and booking flows that give visitors a clear next step.</p></details>
+<details><summary>An app for your team</summary><p>Track orders, assign tasks and keep inventory up to date from one place.</p></details>
+<details><summary>A brand people recognise</summary><p>We create logos, print designs and social content that carry your identity across every touchpoint.</p></details></section>
+<section class="page work" id="projects"><div class="tag">Selected work</div><h2>What have<br><i>we made?</i></h2>
+<div class="grid">
 <a href="https://www.sanjaysolankiphotography.in"><img src="/src/assets/sanjaysolanki.png" alt="Photography portfolio" loading="lazy"><h3>Sanjay Solanki Photography ↗︎</h3></a>
 <a href="https://www.instagram.com/cafe_buntea/"><img src="/src/assets/buntea.png" alt="Café Buntea" loading="lazy"><h3>Café Buntea ↗︎</h3></a></div></section>
+
+<section class="page" id="stay"><div class="tag">Unsolved Hotel PMS</div><h2>What’s behind<br><i>the door?</i></h2><p>One place to manage reservations, guest bills and housekeeping. From ₹5,000 per hotel per year.</p>
+<div class="actions"><button class="pill" id="unlock" aria-expanded="false" aria-controls="access">Unlock room 101</button><a class="link" href="/pms#plans">See pricing</a></div>
+<div id="access" hidden><div class="row"><strong>Room 101</strong><span class="tag">Ready for arrival</span></div><p>Welcome Asha Shah for a one-night sample stay. Try check-in, dinner, billing and checkout.</p><a href="/pms#demo">Start the interactive demo →</a></div></section>
+<section class="page" id="proof"><div class="tag">Inside the product</div><h2>Does it all<br><i>connect?</i></h2><p>When a guest checks out, housekeeping gets a task. Once the room is clean, reception sees it’s ready for the next guest.</p><div class="actions"><a class="pill" href="/pms">Explore PMS ↗︎</a><a class="link" href="#hotel">All features ↓</a></div></section>
+<section class="page" id="hello"><div class="tag">Your project</div><h2>What’s still<br><i>unsolved?</i></h2><p>Tell us one thing that wastes your time every day. We’ll start there.</p><div class="actions"><a class="pill" data-chat="a project">Chat on WhatsApp ↗︎</a></div></section>
+<section class="page" id="talk"><div class="tag">Contact / Ahmedabad</div><h2>Let’s<br><i>solve it!</i></h2><p><a href="mailto:yashi@icloud.com">yashi@icloud.com</a><br><a href="tel:+916376130416">+91 63761 30416</a></p><div class="actions"><a class="pill" data-chat="a project">Start a conversation ↗︎</a><a class="link" href="#start">Back to start ↑</a></div></section>
+</div></div>
+<section class="block grid dark" id="hotel"><div><div class="tag">Explore Unsolved Hotel PMS</div><h2>One hotel.<br><i>One view.</i></h2><p>Follow a guest from reservation to checkout. See how reception, housekeeping and accounts stay in sync.</p><div class="actions"><a class="pill" href="/pms">Try the live demo <b>↗︎</b></a><a class="link" href="/pms#plans">View pricing</a></div></div>
+<div class="hotel"><div class="small">Explore the hotel · Select a window</div><div class="rooms"></div><h3></h3><p aria-live="polite"></p></div></section>
 </main>
 <main hidden id="pms">
 <section class="grid block"><div><div class="tag">Unsolved Hotel PMS</div><h1>From arrival<br><i>to checkout.</i></h1><p>Manage reservations, rooms, bills and housekeeping from one dashboard. Starting at ₹5,000 per hotel per year.</p><div class="actions"><a class="pill" data-chat="the hotel pilot">Join the pilot <b>↗︎</b></a><a class="link" href="#plans">Compare plans ↓</a></div></div>
@@ -150,6 +235,7 @@ document.querySelectorAll('a').forEach(a=>{
 if(a.textContent.includes('↗'))a.innerHTML=a.innerHTML.replace('↗︎','<svg width="15" height="15" style="vertical-align:middle" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg>')
 })
 const $=s=>document.querySelector(s), isPMS=/^\/pms\/?$/.test(location.pathname)
+if(isPMS)$('header .pill').href='#contact'
 $('#home').hidden=isPMS
 $('#pms').hidden=!isPMS
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
@@ -192,98 +278,196 @@ $('.rooms').append(b)
 b.onclick=()=>{$('.lit')?.classList.remove('lit');b.classList.add('lit');$('.hotel h3').textContent=name;$('.hotel p').textContent=desc}
 })
 $('.rooms button:nth-child(8)').click()
-const art=$('#art'),out=art.getContext('2d'),buffer=document.createElement('canvas'),ctx=buffer.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
-curve.setAttribute('d','M 805 540 C 586 640 528 393 392 478 C 299 536 451 584 466 493 C 487 361 139 486 114 286 C 82 39 525 -3 510 202 C 506 299 291 276 278 366')
-const length=curve.getTotalLength(),samples=[]
-for(let j=0;j<length;j+=.72){
-const p=curve.getPointAtLength(j),q=curve.getPointAtLength(j+1)
-samples.push([p.x,p.y,Math.atan2(q.y-p.y,q.x-p.x),Math.min(1,j/1200)])
 }
-let frame,scale,offset,start,last=0
-function paint(t){
-const count=Math.floor(samples.length*t)
-if(count<last){buffer.width=art.width;last=0}
-if(!count)return
-const colors=['#630509','#a00912','#dd101b','#ff3541','#ff6264','#ff2630','#f00e19','#cb0712','#8a030c','#520208']
-const grad=ctx.createLinearGradient(0,-1,0,1)
-colors.forEach((c,i)=>grad.addColorStop(i/9,c))
-for(let j=last;j<count;j++){
-const [x,y,a,f]=samples[j],r=5+23*f,cs=Math.cos(a),sn=Math.sin(a)
-ctx.setTransform(cs*scale,sn*scale,-sn*r*scale,cs*r*scale,x*scale,y*scale+offset)
-ctx.fillStyle=grad;ctx.fillRect(-1.2,-1,2.4,2)
-for(let m=0;m<9;m++){
-const v=Math.sin(j*.39+m*2.3)
-ctx.fillStyle='rgba(65,0,0,'+(.085+.07*v)+')'
-ctx.fillRect(-.8,(m-4)*.214+.06*Math.sin(j*.39+m),1.6,.05)
+</script>
+<script type="module">
+import * as T from 'three'
+const $=s=>document.querySelector(s)
+if(!$('#home').hidden){
+const pages=[...document.querySelectorAll('.page')],titles=['The question','The studio','Services','Portfolio','Hotel key','Connected','Conversation','The answer']
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const clamp=t=>Math.min(1,Math.max(0,t)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t
+let target=0,goal=0,steps=[],draw=()=>{},opened=false,born=performance.now()
+function track(){
+ target=0
+ for(let i=1;i<pages.length;i++)target+=clamp(((scrollY-steps[i-1])/(steps[i]-steps[i-1])-.18)/.65)
+ goal=Math.round(target)
+ $('#turns span').textContent='0'+(goal+1)+' / '+titles[goal]
+ $('#fallback').textContent=['?','U','</>','▣','⚿','✓','…','!'][goal]
+ draw()
 }
+function measure(){
+ const offset=innerWidth<=800?$('#stage').clientHeight:0
+ steps=pages.map((s,i)=>i?s.getBoundingClientRect().top+scrollY-offset:0);track()
 }
-last=count
-out.setTransform(1,0,0,1,0,0)
-out.clearRect(0,0,art.width,art.height)
-out.drawImage(buffer,0,0)
-out.setTransform(scale,0,0,scale,0,offset)
-function ball(x,y,r){
-if(!r)return
-let g=out.createRadialGradient(x-r*.36,y-r*.5,0,x,y,r)
-;['#ff8b86','#ff3a40','#f00d19','#c00611','#7c050b'].forEach((c,i)=>g.addColorStop(i/4,c))
-out.fillStyle=g;out.beginPath();out.arc(x,y,r,0,7);out.fill()
+function jump(n){scrollTo({top:steps[(n+8)%8],behavior:reduced?'instant':'smooth'})}
+$('#prev').onclick=()=>jump(goal-1)
+$('#next').onclick=()=>jump(goal+1)
+$('#replay').onclick=()=>{born=performance.now();draw()}
+$('#unlock').onclick=()=>{
+ opened=!opened;$('#unlock').setAttribute('aria-expanded',opened)
+ $('#unlock').textContent=opened?'Close room 101':'Unlock room 101'
+ $('#access').hidden=!opened;measure()
+ if(opened&&$('#access').getBoundingClientRect().bottom>innerHeight)$('#access').scrollIntoView({block:'end'})
+ draw()
 }
-let [x,y,a,f]=samples[count-1]
-ball(x,y,5+23*f)
-const b=Math.max(0,(t-.86)/.14)
-out.shadowColor='#44000055';out.shadowBlur=18*scale;out.shadowOffsetY=14*scale
-ball(268,492,36*b)
-out.shadowColor='transparent'
+addEventListener('scroll',track,{passive:true})
+addEventListener('resize',measure)
+new ResizeObserver(measure).observe($('#pages'));measure()
+let auto=0
+function stop(){
+ cancelAnimationFrame(auto);$('#pause').hidden=true
 }
-function size(){
-const d=Math.min(devicePixelRatio,2)
-art.width=art.clientWidth*d;art.height=art.clientHeight*d
-scale=Math.min(art.width/666,art.height/655)
-offset=(art.height-650*scale)/2
-buffer.width=art.width;buffer.height=art.height;last=0;paint(1)
+for(const event of ['wheel','pointerdown','touchstart','keydown'])addEventListener(event,stop,{passive:true})
+$('#pause').onclick=stop
+$('#play').onclick=()=>{
+ stop()
+ if(reduced){jump(1);return}
+ const started=performance.now(),origin=scrollY
+ $('#pause').hidden=false
+ function step(now){
+  const time=(now-started)/3100,i=Math.min(6,Math.floor(time))
+  scrollTo({top:mix(i?steps[i]:origin,steps[i+1],clamp((time-i)/.8)),behavior:'instant'})
+  if(time<6.85)auto=requestAnimationFrame(step)
+  else stop()
+ }
+ auto=requestAnimationFrame(step)
 }
-function replay(){
-cancelAnimationFrame(frame)
-start=performance.now()
+try{
+const canvas=$('#symbol'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,4,-4,.1,40),group=new T.Group()
+camera.position.z=12;scene.add(group)
+const paint=new T.ShaderMaterial({
+ vertexShader:`varying vec3 norm; varying vec3 loc;
+ void main(){norm=normalize(normalMatrix*normal);vec4 v=modelViewMatrix*vec4(position,1.);loc=v.xyz;gl_Position=projectionMatrix*v;}`,
+ fragmentShader:`varying vec3 norm; varying vec3 loc;
+ float panel(vec3 r,vec3 axis,float width){return smoothstep(1.-width,1.,dot(r,normalize(axis)));}
+ void main(){
+ vec3 n=normalize(norm);vec3 r=reflect(vec3(0.,0.,-1.),n);
+ float k=clamp(.49+.40*n.y-.24*n.x+.2*n.z,0.,1.);
+ vec3 c=mix(vec3(.32,.005,.043),vec3(1.,.042,.097),smoothstep(.02,.78,k));
+ c+=vec3(.12,.12,.11)*max(0.,n.y);
+ float rim=pow(1.-abs(n.z),3.);
+ c=mix(c,vec3(.62,.018,.035),rim*.86);
+ c+=vec3(.26,.18,.14)*smoothstep(.72,.99,-n.y);
+ float shine=panel(r,vec3(-.6,.78,.12),.22)*.35+panel(r,vec3(-.5,.65,.45),.042)*.67;
+ shine+=smoothstep(.90,.99,r.y)*.45+smoothstep(.945,.99,r.x)*.34;
+ shine+=panel(r,vec3(.7,-.3,-.25),.044)*.4;
+ c+=shine*vec3(1.,.91,.87);
+ 
+ gl_FragColor=vec4(c,1.);}`
+})
+const shapes=[
+ [['M0 77 C0 47 61 54 61 5 C61 -68 -52 -73 -61 -8',21],[0,124,25]],
+ [['M-70 -62 V24 C-70 115 34 115 34 25 V-62',15],[0,0,0],['M-19 -62 V18 C-19 95 85 95 85 18 V-62',15]],
+ [['M-53 58 L-113 0 L-53 -58',14],[0,0,0],['M53 -58 L113 0 L53 58',14],['M-17 83 L17 -83',12]],
+ [['M-73 -80 H73 Q99 -80 99 -54 V54 Q99 80 73 80 H-73 Q-99 80 -99 54 V-54 Q-99 -80 -73 -80',11],[43,-28,15],['M-92 48 L-38 -10 Q-32 -17 -26 -10 L20 34 L47 11 L92 52',10]],
+ [['M-8 -33 C-8 -115 -119 -115 -119 -33 C-119 39 -8 36 -8 -33',15],[0,0,0],['M-10 -33 L110 -33 L110 8',15],['M65 -33 L65 -3',13]],
+ [['M-89 4 L-32 62 Q-28 66 -24 62 L94 -65',20],[0,0,0]],
+ [['M-41 68 L-76 97 L-71 47 C-148 -22 -83 -90 0 -90 C128 -90 143 76 3 76 Q-20 76 -41 68',11],[0,-5,12],['M-43 -5 l.05 0',12],['M43 -5 l.05 0',12]],
+ [['M0 54 L0 -100',23],[0,117,25]]
+]
+// Centre the opening hook and the key independently of their control points.
+const N=112,S=24
+const coords=shapes.map((shape,i)=>[0,2,3].map(j=>{
+ const [d,r]=shape[j]||['M0 0 L.01 0',0]
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d)
+ const len=p.getTotalLength(),arr=[]
+ for(let k=0;k<=N;k++){
+  const a=p.getPointAtLength(len*k/N)
+  arr.push([a.x,-a.y+(i===0?32:i===4?-25:0),r])
+ }
+ return arr
+}))
+const sphere=new T.SphereGeometry(1,40,28)
+function bead(){const obj=new T.Mesh(sphere,paint);group.add(obj);return obj}
+const dot=bead()
+const tubes=[0,1,2].map(()=>{
+ const geo=new T.BufferGeometry(),idx=[]
+ for(const name of ['position','normal'])geo.setAttribute(name,new T.BufferAttribute(new Float32Array(3*(N+1)*S),3))
+ for(let j=0;j<N;j++)for(let a=0;a<S;a++){
+  const m=j*S+a,n=j*S+(a+1)%S
+  idx.push(m,n,m+S,n,n+S,m+S)
+ }
+ geo.setIndex(idx)
+ const mesh=new T.Mesh(geo,paint);mesh.frustumCulled=false;group.add(mesh)
+ return {mesh,geo,start:bead(),end:bead()}
+})
+function place(o,x,y,z,r){o.visible=r>.04;o.position.set(x,y,z);o.scale.setScalar(Math.max(.001,r))}
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(w,h,false)
+ const width=Math.max(326,345*w/h)
+ camera.left=-width/2;camera.right=width/2;camera.top=width*h/w/2;camera.bottom=-camera.top
+ camera.near=.1;camera.far=1800;camera.position.z=800;camera.updateProjectionMatrix()
+ draw()
+}
+let pos=target,raf=0,last=0,drag=null,turn=0,rotation=0,key=0,visible=true
+function bounce(t){
+ if(t<.42)return 355*(1-(t/.42)**2)
+ if(t<.73)return 76*Math.sin((t-.42)/.31*Math.PI)
+ if(t<.91)return 19*Math.sin((t-.73)/.18*Math.PI)
+ return 0
+}
+let dirty=-1,previousGrow=-1
 function tick(now){
-const t=Math.min(1,Math.max(0,(now-start)/1750))
-paint(t*t*(3-2*t))
-if(t<1)frame=requestAnimationFrame(tick)
+ raf=0
+ if(!visible||document.hidden)return
+ const dt=Math.min(.16,(now-last)/1000);last=now
+ const rate=reduced?1:1-Math.exp(-dt*11)
+ pos=mix(pos,target,rate);rotation=mix(rotation,turn,rate)
+ key=mix(key,opened?1:0,rate)
+ if(Math.abs(pos-target)<.0005)pos=target
+ const a=Math.min(6,Math.floor(pos)),b=a+1,t=ease(pos-a),curl=Math.sin(t*Math.PI)
+ const age=reduced||target>.01?3:(now-born)/1000
+ const grow=ease(clamp((age-.72)/1.28)),rise=bounce(age)
+ const A=shapes[a][1],B=shapes[b][1]
+ const u=mix(A[2],B[2],t)
+ place(dot,mix(A[0],B[0],t),-mix(A[1],B[1],t)+(1-clamp(pos))*12+rise,2,u)
+ if(age<1)dot.scale.y*=1-.32*Math.exp(-Math.abs(age-.42)*48)
+ const weight=clamp(1-Math.abs(pos-4))
+ const idle=reduced?0:now*.001
+ group.rotation.set(.065*Math.sin(idle*.7)+weight*key*Math.PI,-.22+.13*Math.sin(idle*.73)+curl*.79+rotation,.11*(1-clamp(pos))-.58*weight+.035*Math.sin(idle))
+ group.position.y=4*Math.sin(idle*1.3)+10*(1-clamp(pos))
+ if(pos!==dirty||previousGrow!==grow)for(let j=0;j<3;j++){
+  const item=tubes[j],ca=coords[a][j],cb=coords[b][j]
+  const r=mix(ca[0][2],cb[0][2],t)*clamp(grow*8)
+  if(r<.05){item.mesh.visible=item.start.visible=item.end.visible=false;continue}
+  item.mesh.visible=true
+  const attr=item.geo.attributes,points=[]
+  for(let k=0;k<=N;k++){
+   const f=k*grow,l=Math.floor(f),next=Math.min(l+1,N)
+   const x=mix(mix(ca[l][0],ca[next][0],f-l),cb[k][0],t)
+   const y=mix(mix(ca[l][1],ca[next][1],f-l),cb[k][1],t)
+   points.push(new T.Vector3(x,y,Math.sin(k/N*Math.PI*2+j)*curl*27+j*1.5))
+  }
+  for(let k=0;k<=N;k++){
+   const tangent=points[Math.min(N,k+1)].clone().sub(points[Math.max(0,k-1)]).normalize()
+   const n=new T.Vector3(-tangent.y,tangent.x,0).normalize(),v=tangent.clone().cross(n)
+   const p=points[k]
+   for(let i=0;i<S;i++){
+    const angle=i*2*Math.PI/S,c=Math.cos(angle),s=Math.sin(angle)
+    const x=n.x*c+v.x*s,y=n.y*c+v.y*s,z=v.z*s
+    attr.position.setXYZ(k*S+i,p.x+x*r,p.y+y*r,p.z+z*r)
+    attr.normal.setXYZ(k*S+i,x,y,z)
+   }
+  }
+  attr.position.needsUpdate=attr.normal.needsUpdate=true
+  place(item.start,...points[0].toArray(),r);place(item.end,...points[N].toArray(),r)
+ }
+ dirty=pos;previousGrow=grow
+ $('#shadow').style.transform='scale('+(1-clamp(rise/180)*.7)+')'
+ renderer.render(scene,camera)
+ if(!reduced)draw()
 }
-frame=requestAnimationFrame(tick)
-}
-size()
-if(!reduce)replay()
-$('#replay').onclick=replay
-let width=innerWidth
-addEventListener('resize',()=>{if(width!==innerWidth){width=innerWidth;size()}})
-const trail=document.createElementNS(curve.namespaceURI,'svg')
-trail.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;z-index:2'
-trail.innerHTML='<path pathLength="1" fill="none" stroke="#ed3036" stroke-width="3" stroke-linecap="round"/><circle r="6" fill="#ed3036"/>'
-document.body.append(trail)
-const wire=trail.firstChild,tip=trail.lastChild
-function layoutWire(){
- const w=document.documentElement.clientWidth,x=w*.03,
- y=id=>$(id).getBoundingClientRect().top+scrollY
- const top=y('#services'),a=y('#hotel'),b=y('#work'),c=y('#contact')
- trail.setAttribute('width',w);trail.setAttribute('height',c+65)
- wire.setAttribute('d',`M ${w} ${top-100} Q ${w-x} ${top-90} ${w-x} ${top} V ${a-90} Q ${w-x} ${a} ${w*.83} ${a} H ${w*.16} Q ${x} ${a} ${x} ${a+80} V ${b-60} Q ${x} ${b} ${w*.15} ${b} H ${w*.86} Q ${w-x} ${b} ${w-x} ${b+75} V ${c-45} Q ${w-x} ${c} ${w*.88} ${c} H ${w*.49} q -22 0 -22 22 v 20`)
- scrollThread()
-}
-new ResizeObserver(layoutWire).observe(document.body)
-function scrollThread(){
-const progress=reduce?1:Math.max(0,Math.min(1,(scrollY-innerHeight*.24)/Math.max(1,document.body.offsetHeight-innerHeight*1.24)))
-wire.style.strokeDasharray='1'
-wire.style.strokeDashoffset=1-progress
-const pt=wire.getPointAtLength(wire.getTotalLength()*progress)
-tip.setAttribute('cx',pt.x);tip.setAttribute('cy',pt.y)
-trail.style.visibility=progress?'visible':'hidden'
-
-const line=$('#stroke path')
-line.style.strokeDasharray='1'
-line.style.strokeDashoffset=reduce?0:Math.min(1,Math.max(0,($('#stroke').getBoundingClientRect().top/innerHeight-.28)*1.6))
-}
-layoutWire();addEventListener('scroll',scrollThread,{passive:true})
+draw=()=>{if(!raf)raf=requestAnimationFrame(tick)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.clientX}
+canvas.onpointermove=e=>{if(drag!==null){turn=(e.clientX-drag)*.015;draw()}}
+canvas.onlostpointercapture=()=>{drag=null;turn=0;draw()}
+canvas.onclick=()=>{if(goal===4&&Math.abs(rotation)<.1)$('#unlock').click();else if(goal===0&&Math.abs(rotation)<.1)$('#replay').click()}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)draw()}).observe(canvas)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
+new ResizeObserver(resize).observe(canvas);born=performance.now();resize()
+}catch(e){console.warn('Using static symbols',e);$('#symbol').hidden=true;$('#fallback').hidden=false}
 }
 </script></body></html>
